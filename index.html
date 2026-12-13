@@ -52,7 +52,7 @@ h1{font-size:clamp(36px,5vw,62px);line-height:1.03;letter-spacing:-2.4px;margin:
 .score{display:flex;align-items:center;gap:17px;padding:20px 0}
 .ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--green2) 0 99%,#e8eee8 99%);display:grid;place-items:center;position:relative}
 .ring:after{content:"";position:absolute;inset:8px;background:white;border-radius:50%}
-.ring b{z-index:1;font-size:21px}
+.ring b{z-index:1;font-size:19px}
 .score strong{display:block;font-size:15px}
 .score small{color:var(--muted)}
 .checkrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #edf1ec;font-size:12px}
@@ -86,10 +86,11 @@ section{padding:68px 0}
 
 .workspace{display:none;margin-top:26px;border-top:1px solid var(--line);padding-top:24px}
 .kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px}
-.kpi-card{background:#f7faf5;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.kpi-card{background:#f7faf5;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:center}
 .kpi-card .k-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-.kpi-card .k-val{font-size:23px;font-weight:900;color:var(--green);margin-top:4px}
+.kpi-card .k-val{font-size:22px;font-weight:900;color:var(--green);margin-top:4px}
 .kpi-card.highlight-kpi{background:#ecfccb;border-color:#b8e168}
+.kpi-card.highlight-kpi .k-val{font-size:clamp(15px,1.5vw,18px);white-space:nowrap}
 
 .stage-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;border-bottom:2px solid var(--line);padding-bottom:12px}
 .stage-btn{padding:10px 15px;border-radius:11px;border:1px solid var(--line);background:#f4f7f2;font-size:13px;font-weight:800;color:var(--muted);cursor:pointer;transition:.15s}
@@ -168,7 +169,7 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
 .foot strong{color:white}
 .foot a:hover{color:var(--lime);text-decoration:underline}
 
-@media(max-width:900px){
+@media(max-width:960px){
   .kpi-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:800px){
@@ -219,7 +220,7 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
   </div>
   <div class="mock" aria-label="Illustrative data cleaning governance preview">
     <div class="mocktop"><span class="mocktitle">GOVERNANCE &amp; CLEANING PIPELINE</span><span class="pill">UP TO 200 ROWS</span></div>
-    <div class="score"><div class="ring"><b>99%</b></div><div><strong>Post-Clean Data Health</strong><small>Auto-fixed + exceptions quarantined</small></div></div>
+    <div class="score"><div class="ring"><b>99.64%</b></div><div><strong>Post-Clean Data Health</strong><small>Auto-fixed + exceptions quarantined</small></div></div>
     <div class="checkrow"><span>Stage 1: Dynamic Rules (VR-001+)</span><span class="status ok">✓ Dual-Consent Ready</span></div>
     <div class="checkrow"><span>Stage 2: Data Profile &amp; Mapping</span><span class="status ok">✓ Copy-Paste Column Overrides</span></div>
     <div class="checkrow"><span>Stage 3: Ordered Auto-Fix</span><span class="status ok">✓ Trim, Proper, Phone, ISO Date</span></div>
@@ -288,7 +289,7 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
         </div>
         <div class="kpi-card highlight-kpi">
           <div class="k-label">Health Score Shift</div>
-          <div class="k-val" id="kpiScore">0% → 0%</div>
+          <div class="k-val" id="kpiScore">0.00% → 0.00%</div>
         </div>
       </div>
 
@@ -1405,7 +1406,7 @@ function runFullPipeline() {
 
   postCleanProfile = buildProfileMatrix(workingCleanRows, "Cleaned_Data");
 
-  // Compute Cell-Level KPIs & Consistent Health Score Shift
+  // Compute Cell-Level KPIs & Two-Decimal Health Score Shift
   const totalCells = rawRows.length * rawHeaders.length;
   let cellsAutoFixed = 0;
   for (let r = 0; r < rawRows.length; r++) {
@@ -1422,8 +1423,14 @@ function runFullPipeline() {
   });
 
   const rawIssueCells = Math.min(totalCells, cellsAutoFixed + remainingFailingCells);
-  const beforeScore = totalCells > 0 ? Math.max(0, Math.round(((totalCells - rawIssueCells) / totalCells) * 100)) : 100;
-  const afterScore = totalCells > 0 ? Math.max(beforeScore, Math.min(100, Math.round(((totalCells - remainingFailingCells) / totalCells) * 100))) : 100;
+  const rawBeforePct = totalCells > 0 ? Math.max(0, ((totalCells - rawIssueCells) / totalCells) * 100) : 100;
+  let rawAfterPct = totalCells > 0 ? Math.max(rawBeforePct, Math.min(100, ((totalCells - remainingFailingCells) / totalCells) * 100)) : 100;
+  if (remainingFailingCells > 0 && rawAfterPct >= 100) {
+    rawAfterPct = 99.99;
+  }
+
+  const beforeScore = rawBeforePct.toFixed(2);
+  const afterScore = rawAfterPct.toFixed(2);
 
   const activeRulesCount = dataRules.filter(r => r.Is_Active).length;
 
@@ -1540,7 +1547,7 @@ function renderProfileView() {
         <td><strong>${escapeHtml(p.FieldName)}</strong></td>
         <td>${p.Total}</td>
         <td>${p.Blank}</td>
-        <td><span class="tag ${p.PctComplete === 100 ? "tag-ok" : "tag-warn"}">${p.PctComplete.toFixed(1)}%</span></td>
+        <td><span class="tag ${p.PctComplete === 100 ? "tag-ok" : "tag-warn"}">${p.PctComplete.toFixed(2)}%</span></td>
         <td>${p.OnlyUnique}</td>
         <td>${p.DupGroups}</td>
         <td>${p.DupExcess}</td>
@@ -1635,7 +1642,6 @@ function copySuggestedColumn(encodedCol, cardIdx) {
       btn.textContent = "✓ Copied! Paste in Owners_Suggestion";
       setTimeout(() => { btn.textContent = "📋 Copy Suggested"; }, 2600);
     }
-    // Highlight the first Owners_Suggestion input box in this card as a visual paste cue
     const firstInput = document.querySelector(`input.cat-owner-input[data-col="${encodedCol}"][data-idx="0"]`);
     if (firstInput) {
       firstInput.focus();
@@ -1703,7 +1709,6 @@ function handleCatPaste(event, encodedCol, startIdx) {
     lines.forEach((line, offset) => {
       const targetIdx = startIdx + offset;
       if (targetIdx < entries.length) {
-        // Support both single-column clipboard text and multi-column table selection (Unique \t Count \t Suggested)
         const parts = line.split("\t");
         const val = parts.length >= 3 ? parts[2].trim() : parts[0].trim();
         entries[targetIdx].ownerSug = val;
