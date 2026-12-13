@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Find hidden problems in your business Excel spreadsheets with this free 10-minute Excel Data Health Check.">
+<title>Free Excel Data Health Check | Clean Data. Clear Decisions.</title>
+<style>
+:root{--green:#153f32;--green2:#1f624b;--lime:#c8f169;--ink:#15231d;--muted:#63736b;--cream:#f6f8f2;--line:#dfe8df;--white:#fff;--orange:#f5a94d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.4px}.logo{width:38px;height:38px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:var(--green);font-weight:950}.nav-cta{font-size:14px;font-weight:750;color:var(--green);border:1px solid #bfd0c3;padding:10px 16px;border-radius:999px}
+.hero{background:radial-gradient(circle at 82% 22%,#2d7558 0,transparent 34%),linear-gradient(135deg,#10382d,#174c3a 62%,#102f27);color:white;border-radius:30px;padding:clamp(30px,6vw,72px);display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center;overflow:hidden;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-size:12px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--lime);border-radius:50%}
+h1{font-size:clamp(38px,5.4vw,66px);line-height:1.02;letter-spacing:-2.8px;margin:18px 0 20px;max-width:650px}.hero p{font-size:18px;color:#d7e7dc;max-width:570px;margin:0 0 26px}.highlight{color:var(--lime)}.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:15px 21px;border-radius:12px;font-weight:850;font-size:15px;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--lime);color:#173326;box-shadow:0 10px 25px #071e1744}.secondary{border:1px solid #ffffff55;color:white}.micro{font-size:12px;color:#bcd2c4;margin-top:13px}
+.mock{background:#f9fbf7;color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 25px 65px #061d1766;transform:rotate(2deg);max-width:430px;margin:auto;width:100%}.mocktop{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.mocktitle{font-size:13px;font-weight:850}.pill{font-size:10px;color:#286146;background:#e5f5d6;border-radius:99px;padding:6px 9px;font-weight:850}.score{display:flex;align-items:center;gap:17px;padding:22px 0}.ring{width:86px;height:86px;border-radius:50%;background:conic-gradient(var(--orange) 0 68%,#e8eee8 68%);display:grid;place-items:center;position:relative}.ring:after{content:"";position:absolute;inset:8px;background:white;border-radius:50%}.ring b{z-index:1;font-size:23px}.score strong{display:block;font-size:15px}.score small{color:var(--muted)}.checkrow{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #edf1ec;font-size:12px}.status{font-weight:800;color:#b86b15}.status.ok{color:#27734f}.mockfoot{background:#edf5e9;border-radius:10px;padding:12px;margin-top:12px;font-size:11px;color:#355844}
+.trust{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;padding:24px 0;color:#5d7165;font-size:13px;font-weight:700}.trust span{display:flex;align-items:center;gap:7px}
+section{padding:76px 0}.sectionhead{text-align:center;max-width:690px;margin:0 auto 38px}.kicker{color:var(--green2);font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.sectionhead h2{font-size:clamp(29px,4vw,43px);line-height:1.1;letter-spacing:-1.5px;margin:12px 0}.sectionhead p{color:var(--muted);font-size:16px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 24px #173c2610}.ico{width:43px;height:43px;display:grid;place-items:center;background:#edf6e7;border-radius:13px;font-size:21px}.card h3{font-size:17px;margin:17px 0 7px}.card p{font-size:14px;color:var(--muted);margin:0}
+.how{background:#eaf1e8}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:23px;border-radius:16px;background:#fff}.num{font-size:12px;font-weight:900;color:var(--green2);letter-spacing:1px}.step h3{margin:8px 0;font-size:18px}.step p{margin:0;color:var(--muted);font-size:14px}
+.offer{background:var(--green);color:white;border-radius:25px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}.offer h2{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-1.4px;margin:10px 0}.offer p{color:#d4e4d9;max-width:620px;margin:0}.offer .btn{white-space:nowrap}
+.faq{max-width:780px;margin:auto}.faq details{background:white;border:1px solid var(--line);border-radius:13px;padding:17px 19px;margin:10px 0}.faq summary{font-weight:800;cursor:pointer}.faq details p{color:var(--muted);font-size:14px;margin-bottom:0}
+footer{background:#102f27;color:#c9d9ce;padding:32px 0;margin-top:70px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}.foot strong{color:white}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:30px}.mock{max-width:470px;transform:none}.cards,.steps{grid-template-columns:1fr}.offer{grid-template-columns:1fr}.offer .btn{width:100%}section{padding:55px 0}h1{letter-spacing:-1.7px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="#"><span class="logo">EX</span><span>EXCEL DATA HEALTH CHECK</span></a>
+  <a class="nav-cta" href="#get-check">Get the free check ↗</a>
+</nav>
+<main>
+<section class="hero" id="top">
+  <div>
+    <div class="eyebrow"><span class="dot"></span> Free 10-minute business tool</div>
+    <h1>Is your Excel data quietly <span class="highlight">costing you time?</span></h1>
+    <p>Duplicates, missing details and inconsistent entries can undermine reports and waste hours. Use this simple 10-minute check to spot common spreadsheet problems before they grow.</p>
+    <div class="actions">
+      <a class="btn primary" href="10-Minute_Excel_Data_Health_Check.xlsx" download>↓ Download the free Excel check</a>
+      <a class="btn secondary" href="#how-it-works">See how it works</a>
+    </div>
+    <div class="micro">No complicated software. No advanced Excel skills. Just a practical first check.</div>
+  </div>
+  <div class="mock" aria-label="Illustrative spreadsheet health-check preview">
+    <div class="mocktop"><span class="mocktitle">YOUR DATA HEALTH SNAPSHOT</span><span class="pill">10-POINT CHECK</span></div>
+    <div class="score"><div class="ring"><b>4/10</b></div><div><strong>Issues to investigate</strong><small>A quick example result</small></div></div>
+    <div class="checkrow"><span>Duplicate customer records</span><span class="status">● Review</span></div>
+    <div class="checkrow"><span>Missing key information</span><span class="status">● Review</span></div>
+    <div class="checkrow"><span>Consistent date formats</span><span class="status ok">✓ Looks OK</span></div>
+    <div class="checkrow"><span>Phone & email quality</span><span class="status">● Review</span></div>
+    <div class="checkrow"><span>Reliable totals & filters</span><span class="status ok">✓ Looks OK</span></div>
+    <div class="mockfoot">Illustrative preview only — your workbook calculates your own results.</div>
+  </div>
+</section>
+<div class="trust">
+  <span>✓ 10 practical checks</span><span>✓ Beginner-friendly</span><span>✓ Automatic summary</span><span>✓ Free Excel workbook</span>
+</div>
+<section id="problems">
+  <div class="sectionhead"><div class="kicker">What could be hiding in your spreadsheet?</div><h2>Small data issues can create big business headaches.</h2><p>A quick review can help you identify areas that deserve attention.</p></div>
+  <div class="cards">
+    <article class="card"><div class="ico">♻️</div><h3>Duplicate records</h3><p>The same customer, supplier or item appears more than once, making counts and follow-ups unreliable.</p></article>
+    <article class="card"><div class="ico">🧩</div><h3>Missing information</h3><p>Blank names, contact details, dates or codes can slow down daily work and reporting.</p></article>
+    <article class="card"><div class="ico">📊</div><h3>Inconsistent entries</h3><p>Different spellings, formats and categories can make sorting, matching and summaries harder.</p></article>
+  </div>
+</section>
+<section class="how" id="how-it-works">
+  <div class="wrap">
+    <div class="sectionhead"><div class="kicker">Simple by design</div><h2>Get a useful first look in 10 minutes.</h2><p>Choose one spreadsheet and work through the checklist at your own pace.</p></div>
+    <div class="steps">
+      <article class="step"><div class="num">01 / DOWNLOAD</div><h3>Get the free workbook</h3><p>Download the Excel file and open the “Health Check” worksheet.</p></article>
+      <article class="step"><div class="num">02 / REVIEW</div><h3>Answer 10 questions</h3><p>Scan your spreadsheet and select Yes, No or N/A for each check.</p></article>
+      <article class="step"><div class="num">03 / UNDERSTAND</div><h3>See your quick result</h3><p>Review the automatic issue count and decide whether a deeper review would help.</p></article>
+    </div>
+  </div>
+</section>
+<section id="get-check">
+  <div class="offer">
+    <div><div class="eyebrow">Your next 10 minutes start here</div><h2>Give your business data a quick health check.</h2><p>Download the free workbook, check one spreadsheet and find out which common data-quality issues may need attention.</p></div>
+    <a class="btn primary" href="10-Minute_Excel_Data_Health_Check.xlsx" download>Download free workbook ↓</a>
+  </div>
+</section>
+<section id="faq">
+  <div class="sectionhead"><div class="kicker">A few quick answers</div><h2>Frequently asked questions</h2></div>
+  <div class="faq">
+    <details><summary>Who is this checklist for?</summary><p>Small business owners and teams who use Excel for customer, supplier, sales, inventory or other business records.</p></details>
+    <details><summary>Do I need advanced Excel knowledge?</summary><p>No. The workbook is designed as a simple self-assessment. You only need to inspect your spreadsheet and choose an answer from each dropdown.</p></details>
+    <details><summary>Does the check clean my spreadsheet automatically?</summary><p>No. It helps you spot common warning signs. It is a diagnostic checklist, not an automated data-cleaning tool or a formal audit.</p></details>
+    <details><summary>Can I share my business data for help?</summary><p>If you request a professional review, share only a small sample with personal, confidential and commercially sensitive details removed.</p></details>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><strong>Excel Data Cleaning & MIS Automation</strong><br>Cleaner spreadsheets. More dependable reporting.</div><div>Contact: <strong>[Your name]</strong> · [Your WhatsApp] · [Your email]<br><span style="opacity:.75">Replace these placeholders before publishing.</span></div></div></footer>
+</div>
+</body>
+</html>
