@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hmali66.github.io/excel-data-health-check/sitemap.xml
