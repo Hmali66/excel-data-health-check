@@ -41,6 +41,8 @@ h1{font-size:clamp(36px,5vw,62px);line-height:1.03;letter-spacing:-2.4px;margin:
 .dark-btn{background:var(--green);color:white}
 .outline-btn{background:var(--white);color:var(--green);border:1px solid #bfd0c3}
 .sm-btn{padding:7px 13px;font-size:12px;border-radius:9px}
+.xs-btn{padding:4px 9px;font-size:11px;border-radius:7px;font-weight:750;cursor:pointer;border:1px solid #bfd0c3;background:var(--white);color:var(--green);font-family:inherit}
+.xs-btn:hover{background:#edf6e7}
 .micro{font-size:12px;color:#bcd2c4;margin-top:13px}
 
 .mock{background:#f9fbf7;color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 25px 65px #061d1766;transform:rotate(1.5deg);max-width:430px;margin:auto;width:100%}
@@ -48,7 +50,7 @@ h1{font-size:clamp(36px,5vw,62px);line-height:1.03;letter-spacing:-2.4px;margin:
 .mocktitle{font-size:13px;font-weight:850}
 .pill{font-size:10px;color:#286146;background:#e5f5d6;border-radius:99px;padding:6px 9px;font-weight:850}
 .score{display:flex;align-items:center;gap:17px;padding:20px 0}
-.ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--green2) 0 94%,#e8eee8 94%);display:grid;place-items:center;position:relative}
+.ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--green2) 0 99%,#e8eee8 99%);display:grid;place-items:center;position:relative}
 .ring:after{content:"";position:absolute;inset:8px;background:white;border-radius:50%}
 .ring b{z-index:1;font-size:21px}
 .score strong{display:block;font-size:15px}
@@ -122,9 +124,17 @@ input.inline-edit:focus{outline:2px solid var(--green2);background:white}
 .tag-warn{background:var(--warnbg);color:var(--warn)}
 .tag-err{background:var(--redbg);color:var(--red)}
 
-.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:18px}
-.cat-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fafcf9}
-.cat-card h4{margin:0 0 10px;font-size:14px;color:var(--green)}
+/* Categorical Mapping Cards with Copy-Paste Column UX */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px;margin-top:14px}
+.cat-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fafcf9}
+.cat-card-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.cat-card-head h4{margin:0;font-size:15px;color:var(--green)}
+.cat-actions{display:flex;gap:6px;flex-wrap:wrap}
+.sug-cell{cursor:pointer;color:var(--green);font-weight:800}
+.sug-cell:hover{background:#e5f5d6 !important;text-decoration:underline}
+.owner-cell-wrap{display:flex;align-items:center;gap:5px}
+.owner-cell-wrap input.inline-edit{width:125px}
+.pulse-target{box-shadow:0 0 0 3px #c8f169 !important;border-color:#153f32 !important}
 
 .export-bar{margin-top:22px;background:linear-gradient(135deg,#153f32,#1f624b);color:white;border-radius:18px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
 .export-bar h4{margin:0 0 4px;font-size:18px}
@@ -164,7 +174,7 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
 @media(max-width:800px){
   .hero{grid-template-columns:1fr;gap:30px}
   .mock{max-width:470px;transform:none}
-  .cards,.steps{grid-template-columns:1fr}
+  .cards,.steps,.cat-grid{grid-template-columns:1fr}
   .offer{grid-template-columns:1fr}
   .offer .btn{width:100%}
   section{padding:52px 0}
@@ -211,7 +221,7 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
     <div class="mocktop"><span class="mocktitle">GOVERNANCE &amp; CLEANING PIPELINE</span><span class="pill">UP TO 200 ROWS</span></div>
     <div class="score"><div class="ring"><b>99%</b></div><div><strong>Post-Clean Data Health</strong><small>Auto-fixed + exceptions quarantined</small></div></div>
     <div class="checkrow"><span>Stage 1: Dynamic Rules (VR-001+)</span><span class="status ok">✓ Dual-Consent Ready</span></div>
-    <div class="checkrow"><span>Stage 2: Data Profile &amp; Mapping</span><span class="status ok">✓ Completeness &amp; Uniques</span></div>
+    <div class="checkrow"><span>Stage 2: Data Profile &amp; Mapping</span><span class="status ok">✓ Copy-Paste Column Overrides</span></div>
     <div class="checkrow"><span>Stage 3: Ordered Auto-Fix</span><span class="status ok">✓ Trim, Proper, Phone, ISO Date</span></div>
     <div class="checkrow"><span>Stage 4: Manual Quarantine</span><span class="status">● Inline Edit &amp; Re-Audit</span></div>
     <div class="mockfoot">Upload your own file (up to 200 rows) or test with sample data below.</div>
@@ -370,7 +380,7 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
             <h3>Categorical Field Standardization Mapping (<code>Suggested_Replacement</code> &amp; <code>Owners_Suggestion</code>)</h3>
             <button type="button" class="btn dark-btn sm-btn" onclick="runFullPipeline()">↻ Apply Owner Suggestions &amp; Re-Clean</button>
           </div>
-          <p class="panel-sub">Enter a custom replacement in <strong>Owners_Suggestion</strong> (e.g., mapping <code>Bombay</code> → <code>Mumbai</code> or <code>M</code> → <code>Male</code>) to override the automatic Proper Case suggestion.</p>
+          <p class="panel-sub">Click <strong>📋 Copy Suggested</strong> on any field card, click the top <strong>Owners_Suggestion</strong> cell, and press <strong>Ctrl + V</strong> to paste the entire column down (or click <strong>↓ Fill All</strong>) before customizing individual entries.</p>
           <div class="cat-grid" id="catGrid"></div>
         </div>
       </div>
@@ -408,7 +418,7 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
       <div class="export-bar">
         <div>
           <h4>Download Governed Multi-Sheet Excel Workbook (.xlsx)</h4>
-          <p>Exports all 5 engine sheets: <strong>Cleaned_Data</strong>, <strong>Data_Rules</strong>, <strong>Data_Profile</strong>, <strong>Manual_Correction_Records</strong>, and <strong>Cleaned_DataProfile</strong>.</p>
+          <p>Exports all 5 engine sheets: <strong>Cleaned_Data</strong>, <strong>Data_Rules</strong>, <strong>Data_Profile</strong> (with Categorical Mappings), <strong>Manual_Correction_Records</strong>, and <strong>Cleaned_DataProfile</strong>.</p>
         </div>
         <div class="actions">
           <button type="button" class="btn primary" onclick="exportGovernedWorkbook()">↓ Download Cleaned Workbook (.xlsx)</button>
@@ -468,7 +478,7 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
 const MAX_TRIAL_ROWS = 200;
 
 let rawHeaders = [];
-let rawRows = [];         // 100% Untouched source rows (up to 200)
+let rawRows = [];          // 100% Untouched source rows (up to 200)
 let workingCleanRows = []; // Cumulative cleaned rows (retains inline manual edits across cycles)
 let totalSourceRows = 0;
 let sourceFileName = "Dataset";
@@ -477,7 +487,7 @@ let dataRules = [];
 let catMappings = {};      // { colName: [ { uniqueVal, count, suggested, ownerSug } ] }
 let baselineProfile = [];
 let postCleanProfile = [];
-let manualRecords = [];    // [ { sourceRowIdx, details, rowValues } ]
+let manualRecords = [];    // [ { rowIdx0, sourceRowIdx, details, rowValues } ]
 let showingPostCleanProfile = false;
 
 function trackEvent(eventName, params) {
@@ -636,7 +646,6 @@ function parseFlexibleDate(val) {
   const s = String(val || "").trim();
   if (!s) return null;
 
-  // Excel serial date
   if (/^\d{5}$/.test(s)) {
     const serial = Number(s);
     if (serial >= 25569 && serial <= 73050) {
@@ -645,13 +654,11 @@ function parseFlexibleDate(val) {
     }
   }
 
-  // YYYY-MM-DD or YYYY/MM/DD
   let m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
   if (m) {
     return buildValidUTCDate(Number(m[1]), Number(m[2]), Number(m[3]));
   }
 
-  // DD-MM-YYYY or DD/MM/YYYY or MM/DD/YYYY
   m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
   if (m) {
     const p1 = Number(m[1]), p2 = Number(m[2]), yr = Number(m[3]);
@@ -660,7 +667,6 @@ function parseFlexibleDate(val) {
     return buildValidUTCDate(yr, p2, p1);
   }
 
-  // DD-MMM-YYYY
   const months = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
   m = s.match(/^(\d{1,2})[-/\s]([a-zA-Z]{3,9})[-/\s](\d{4})$/);
   if (m) {
@@ -843,7 +849,7 @@ function synthesizeRulesFromRaw() {
         Data_Rule_Desc: "Values should be unique per customer",
         Rule_Expression: "UNIQUE",
         Is_AutoFix: false,
-        Owner_Consent: "Rejected", // Waived by default in Module1 for shared household/business phones
+        Owner_Consent: "Rejected",
         Rule_ID: formatRuleID(ruleCounter),
         Execution_Order: 90,
         Rule_Type: "Uniqueness",
@@ -1120,7 +1126,7 @@ function buildCategoricalMappings() {
   });
 }
 
-// Stage 1B: EvaluateConsensus (mirrors Module1 EvaluateConsensus)
+// Stage 1B: EvaluateConsensus
 function evaluateConsensus() {
   dataRules.forEach((rule, idx) => {
     if (!rule.Rule_ID) {
@@ -1149,7 +1155,7 @@ function evaluateConsensus() {
   });
 }
 
-// Stage 2 & 4: Data Profile Generator (mirrors GenerateDataProfileReport)
+// Stage 2 & 4: Data Profile Generator
 function buildProfileMatrix(datasetRows, sourceLabel) {
   const totalRecords = datasetRows.length;
   const todayUTC = getTodayUTC();
@@ -1284,7 +1290,7 @@ function evaluateManualCheck(chkV, expr, dictUnq, todayUTC) {
   return false;
 }
 
-// Stage 3: ExecuteAgreedCleaning (mirrors Module1 ExecuteAgreedCleaning)
+// Stage 3: ExecuteAgreedCleaning
 function runFullPipeline() {
   evaluateConsensus();
   baselineProfile = buildProfileMatrix(rawRows, "Raw_Data");
@@ -1292,7 +1298,6 @@ function runFullPipeline() {
   const headerMap = new Map();
   rawHeaders.forEach((h, idx) => headerMap.set(h.toUpperCase().trim(), idx));
 
-  // Sort rules in memory by Execution_Order ascending
   const sortedRules = [...dataRules].sort((a, b) => (a.Execution_Order || 50) - (b.Execution_Order || 50));
 
   // Phase 1: In-Memory Auto-Fix Transformations on workingCleanRows
@@ -1369,7 +1374,7 @@ function runFullPipeline() {
   });
 
   const todayUTC = getTodayUTC();
-  const manualMap = new Map(); // rowIndex (0-based) -> array of descriptions
+  const manualMap = new Map();
 
   sortedRules.forEach(rule => {
     if (rule.Is_Active && !rule.Is_AutoFix) {
@@ -1411,13 +1416,11 @@ function runFullPipeline() {
     }
   }
 
-  // Remaining manual failing cells after auto-fix
   let remainingFailingCells = 0;
   manualRecords.forEach(rec => {
     remainingFailingCells += rec.details.split(";").length;
   });
 
-  // Total raw issue cells = cells fixed + remaining failing cells
   const rawIssueCells = Math.min(totalCells, cellsAutoFixed + remainingFailingCells);
   const beforeScore = totalCells > 0 ? Math.max(0, Math.round(((totalCells - rawIssueCells) / totalCells) * 100)) : 100;
   const afterScore = totalCells > 0 ? Math.max(beforeScore, Math.min(100, Math.round(((totalCells - remainingFailingCells) / totalCells) * 100))) : 100;
@@ -1548,6 +1551,7 @@ function renderProfileView() {
   }).join("");
 }
 
+// Categorical Field Standardization Mapping with Column Copy & Multi-Row Paste
 function renderCategoricalCards() {
   const section = document.getElementById("catMappingSection");
   const grid = document.getElementById("catGrid");
@@ -1559,27 +1563,40 @@ function renderCategoricalCards() {
   }
   section.style.display = "block";
 
-  grid.innerHTML = keys.map(colName => {
+  grid.innerHTML = keys.map((colName, cardIdx) => {
+    const safeColAttr = encodeURIComponent(colName);
     const rowsHtml = catMappings[colName].map((item, i) => `
       <tr>
         <td>${escapeHtml(item.uniqueVal)}</td>
         <td>${item.count}</td>
-        <td><strong>${escapeHtml(item.suggested)}</strong></td>
-        <td><input type="text" class="inline-edit" style="width:115px" placeholder="Override..." value="${escapeHtml(item.ownerSug)}" onchange="updateCatOverride('${escapeHtml(colName)}', ${i}, this.value)" /></td>
+        <td class="sug-cell" title="Click to copy '${escapeHtml(item.suggested)}'" onclick="copySingleSuggested('${safeColAttr}', ${i})">${escapeHtml(item.suggested)}</td>
+        <td>
+          <div class="owner-cell-wrap">
+            <button type="button" class="xs-btn" title="Copy Suggested → Owners_Suggestion" onclick="copyRowSuggested('${safeColAttr}', ${i})">→</button>
+            <input type="text" class="inline-edit cat-owner-input" data-col="${safeColAttr}" data-idx="${i}" placeholder="Paste or type..." value="${escapeHtml(item.ownerSug)}" oninput="updateCatOverride('${safeColAttr}', ${i}, this.value)" onpaste="handleCatPaste(event, '${safeColAttr}', ${i})" />
+          </div>
+        </td>
       </tr>
     `).join("");
 
     return `
       <div class="cat-card">
-        <h4>Field: ${escapeHtml(colName)}</h4>
-        <div class="tbl-wrap" style="max-height:240px">
+        <div class="cat-card-head">
+          <h4>Field: ${escapeHtml(colName)}</h4>
+          <div class="cat-actions">
+            <button type="button" class="xs-btn" id="copyColBtn_${cardIdx}" onclick="copySuggestedColumn('${safeColAttr}', ${cardIdx})">📋 Copy Suggested</button>
+            <button type="button" class="xs-btn" onclick="fillAllSuggested('${safeColAttr}')">↓ Fill All</button>
+            <button type="button" class="xs-btn" onclick="clearOwnerSuggestions('${safeColAttr}')">✕ Clear</button>
+          </div>
+        </div>
+        <div class="tbl-wrap" style="max-height:260px">
           <table class="data-tbl">
             <thead>
               <tr>
                 <th>Unique_Value</th>
                 <th>Count</th>
-                <th>Suggested</th>
-                <th>Owners_Suggestion</th>
+                <th title="Click 'Copy Suggested' above to copy this entire column">Suggested_Replacement</th>
+                <th class="owner-col" title="Paste (Ctrl+V) a copied column directly into any cell below">Owners_Suggestion</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
@@ -1590,9 +1607,109 @@ function renderCategoricalCards() {
   }).join("");
 }
 
-function updateCatOverride(colName, idx, val) {
+function copyTextToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    resolve();
+  });
+}
+
+function copySuggestedColumn(encodedCol, cardIdx) {
+  const colName = decodeURIComponent(encodedCol);
+  const entries = catMappings[colName] || [];
+  const columnText = entries.map(item => item.suggested).join("\n");
+
+  copyTextToClipboard(columnText).then(() => {
+    const btn = document.getElementById(`copyColBtn_${cardIdx}`);
+    if (btn) {
+      btn.textContent = "✓ Copied! Paste in Owners_Suggestion";
+      setTimeout(() => { btn.textContent = "📋 Copy Suggested"; }, 2600);
+    }
+    // Highlight the first Owners_Suggestion input box in this card as a visual paste cue
+    const firstInput = document.querySelector(`input.cat-owner-input[data-col="${encodedCol}"][data-idx="0"]`);
+    if (firstInput) {
+      firstInput.focus();
+      firstInput.classList.add("pulse-target");
+      setTimeout(() => firstInput.classList.remove("pulse-target"), 1800);
+    }
+  });
+}
+
+function copySingleSuggested(encodedCol, idx) {
+  const colName = decodeURIComponent(encodedCol);
+  const item = (catMappings[colName] || [])[idx];
+  if (!item) return;
+  copyTextToClipboard(item.suggested);
+}
+
+function copyRowSuggested(encodedCol, idx) {
+  const colName = decodeURIComponent(encodedCol);
+  const entries = catMappings[colName];
+  if (!entries || !entries[idx]) return;
+  entries[idx].ownerSug = entries[idx].suggested;
+  renderCategoricalCards();
+}
+
+function fillAllSuggested(encodedCol) {
+  const colName = decodeURIComponent(encodedCol);
+  const entries = catMappings[colName];
+  if (!entries) return;
+  entries.forEach(item => { item.ownerSug = item.suggested; });
+  renderCategoricalCards();
+}
+
+function clearOwnerSuggestions(encodedCol) {
+  const colName = decodeURIComponent(encodedCol);
+  const entries = catMappings[colName];
+  if (!entries) return;
+  entries.forEach(item => { item.ownerSug = ""; });
+  renderCategoricalCards();
+}
+
+function updateCatOverride(encodedCol, idx, val) {
+  const colName = decodeURIComponent(encodedCol);
   if (catMappings[colName] && catMappings[colName][idx]) {
     catMappings[colName][idx].ownerSug = val;
+  }
+}
+
+// Multi-Row Column Paste Handler into Owners_Suggestion
+function handleCatPaste(event, encodedCol, startIdx) {
+  const colName = decodeURIComponent(encodedCol);
+  const entries = catMappings[colName];
+  if (!entries) return;
+
+  const clipData = (event.clipboardData || window.clipboardData).getData("text");
+  if (!clipData) return;
+
+  const normalized = clipData.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  if (normalized.includes("\n")) {
+    event.preventDefault();
+    const lines = normalized.split("\n");
+    if (lines.length > 1 && lines[lines.length - 1] === "") {
+      lines.pop();
+    }
+
+    lines.forEach((line, offset) => {
+      const targetIdx = startIdx + offset;
+      if (targetIdx < entries.length) {
+        // Support both single-column clipboard text and multi-column table selection (Unique \t Count \t Suggested)
+        const parts = line.split("\t");
+        const val = parts.length >= 3 ? parts[2].trim() : parts[0].trim();
+        entries[targetIdx].ownerSug = val;
+      }
+    });
+    renderCategoricalCards();
   }
 }
 
@@ -1685,13 +1802,29 @@ function exportGovernedWorkbook() {
   wsRules["!cols"] = [{ wch: 16 }, { wch: 44 }, { wch: 24 }, { wch: 11 }, { wch: 18 }, { wch: 10 }, { wch: 10 }, { wch: 16 }, { wch: 11 }, { wch: 12 }, { wch: 16 }, { wch: 32 }, { wch: 10 }, { wch: 30 }];
   XLSX.utils.book_append_sheet(wb, wsRules, "Data_Rules");
 
-  // Sheet 3: Data_Profile (Baseline)
+  // Sheet 3: Data_Profile (Baseline + Categorical Field Standardization Mapping)
   const profHeaders = ["FieldName", "Total", "Blank", "% Complete", "Only Unique Values", "Duplicate Groups", "Duplicate Excess", "Validation Failures", "Quality Status", "Remark"];
-  const wsBaseProf = XLSX.utils.aoa_to_sheet([
+  const baseProfAoA = [
     profHeaders,
     ...baselineProfile.map(p => [p.FieldName, p.Total, p.Blank, p.PctComplete.toFixed(2) + "%", p.OnlyUnique, p.DupGroups, p.DupExcess, p.ValidationFailures, p.QualityStatus, p.Remark])
-  ]);
-  wsBaseProf["!cols"] = [{ wch: 22 }, { wch: 8 }, { wch: 8 }, { wch: 12 }, { wch: 18 }, { wch: 16 }, { wch: 16 }, { wch: 22 }, { wch: 42 }, { wch: 34 }];
+  ];
+
+  const catKeys = Object.keys(catMappings);
+  if (catKeys.length > 0) {
+    baseProfAoA.push([]);
+    baseProfAoA.push(["CATEGORICAL FIELD STANDARDIZATION MAPPING"]);
+    catKeys.forEach(colName => {
+      baseProfAoA.push([]);
+      baseProfAoA.push([`Field: ${colName}`]);
+      baseProfAoA.push(["Unique_Value", "Count", "Suggested_Replacement", "Owners_Suggestion"]);
+      catMappings[colName].forEach(item => {
+        baseProfAoA.push([item.uniqueVal, item.count, item.suggested, item.ownerSug]);
+      });
+    });
+  }
+
+  const wsBaseProf = XLSX.utils.aoa_to_sheet(baseProfAoA);
+  wsBaseProf["!cols"] = [{ wch: 22 }, { wch: 10 }, { wch: 22 }, { wch: 22 }, { wch: 18 }, { wch: 16 }, { wch: 16 }, { wch: 22 }, { wch: 42 }, { wch: 34 }];
   XLSX.utils.book_append_sheet(wb, wsBaseProf, "Data_Profile");
 
   // Sheet 4: Manual_Correction_Records
