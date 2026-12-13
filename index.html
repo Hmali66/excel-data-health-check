@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="google-site-verification" content="lFACvSamQps1gWlEiE4whh5a5xlDxPQulaZUk-q-o6g" />
 <link rel="canonical" href="https://hmali66.github.io/excel-data-health-check/" />
-<meta name="description" content="Find hidden problems in your business Excel spreadsheets with this free 10-minute Excel Data Health Check and 200-row interactive browser data cleaner." />
+<meta name="description" content="Find hidden problems in your business Excel spreadsheets with this free 10-minute Excel Data Health Check and 200-row interactive Data Cleaning & Governance Engine." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Free Excel Data Health Check & 200-Row Live Cleaner | Hanamant Mali" />
-<meta property="og:description" content="Spot duplicates, classify fields, standardize formats, and export clean Excel files right in your browser (up to 200 rows free)." />
+<meta property="og:title" content="Free Excel Data Health Check & 200-Row Live Cleaning Engine | Hanamant Mali" />
+<meta property="og:description" content="Synthesize validation rules, standardize formats, quarantine exceptions, and export clean multi-sheet Excel workbooks right in your browser (up to 200 rows free)." />
 <meta property="og:url" content="https://hmali66.github.io/excel-data-health-check/" />
-<title>Free Excel Data Health Check &amp; 200-Row Live Cleaner | Clean Data. Clear Decisions.</title>
+<title>Free Excel Data Health Check &amp; 200-Row Live Cleaning Engine | Clean Data. Clear Decisions.</title>
 
-<!-- SheetJS for 100% browser-based Excel/CSV parsing & export -->
+<!-- SheetJS for 100% browser-based Excel/CSV parsing & multi-sheet export -->
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
 <style>
-:root{--green:#153f32;--green2:#1f624b;--lime:#c8f169;--ink:#15231d;--muted:#63736b;--cream:#f6f8f2;--line:#dfe8df;--white:#fff;--orange:#f5a94d;--red:#b91c1c;--redbg:#fee2e2;--ok:#166534;--okbg:#dcfce7;--warn:#92400e;--warnbg:#fef3c7}
+:root{--green:#153f32;--green2:#1f624b;--lime:#c8f169;--ink:#15231d;--muted:#63736b;--cream:#f6f8f2;--line:#dfe8df;--white:#fff;--orange:#f5a94d;--red:#b91c1c;--redbg:#fee2e2;--ok:#166534;--okbg:#dcfce7;--warn:#92400e;--warnbg:#fef3c7;--blue:#0369a1;--bluebg:#e0f2fe}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
-a{color:inherit;text-decoration:none}.wrap{width:min(1140px,92%);margin:auto}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
 nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.4px}
 .logo{width:38px;height:38px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:var(--green);font-weight:950}
@@ -40,6 +40,7 @@ h1{font-size:clamp(36px,5vw,62px);line-height:1.03;letter-spacing:-2.4px;margin:
 .secondary{border:1px solid #ffffff55;color:white;background:transparent}
 .dark-btn{background:var(--green);color:white}
 .outline-btn{background:var(--white);color:var(--green);border:1px solid #bfd0c3}
+.sm-btn{padding:7px 13px;font-size:12px;border-radius:9px}
 .micro{font-size:12px;color:#bcd2c4;margin-top:13px}
 
 .mock{background:#f9fbf7;color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 25px 65px #061d1766;transform:rotate(1.5deg);max-width:430px;margin:auto;width:100%}
@@ -47,9 +48,9 @@ h1{font-size:clamp(36px,5vw,62px);line-height:1.03;letter-spacing:-2.4px;margin:
 .mocktitle{font-size:13px;font-weight:850}
 .pill{font-size:10px;color:#286146;background:#e5f5d6;border-radius:99px;padding:6px 9px;font-weight:850}
 .score{display:flex;align-items:center;gap:17px;padding:20px 0}
-.ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--orange) 0 68%,#e8eee8 68%);display:grid;place-items:center;position:relative}
+.ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--green2) 0 94%,#e8eee8 94%);display:grid;place-items:center;position:relative}
 .ring:after{content:"";position:absolute;inset:8px;background:white;border-radius:50%}
-.ring b{z-index:1;font-size:22px}
+.ring b{z-index:1;font-size:21px}
 .score strong{display:block;font-size:15px}
 .score small{color:var(--muted)}
 .checkrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #edf1ec;font-size:12px}
@@ -61,16 +62,16 @@ h1{font-size:clamp(36px,5vw,62px);line-height:1.03;letter-spacing:-2.4px;margin:
 .trust span{display:flex;align-items:center;gap:7px}
 
 section{padding:68px 0}
-.sectionhead{text-align:center;max-width:720px;margin:0 auto 36px}
+.sectionhead{text-align:center;max-width:740px;margin:0 auto 36px}
 .kicker{color:var(--green2);font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
 .sectionhead h2{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-1.4px;margin:10px 0}
 .sectionhead p{color:var(--muted);font-size:16px;margin:0}
 
-/* Interactive 200-Row Cleaner Styles */
-.cleaner-shell{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,38px);box-shadow:0 16px 40px #153f3212}
-.cleaner-badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:24px}
+/* Interactive 200-Row Governance & Cleaning Engine */
+.cleaner-shell{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,36px);box-shadow:0 16px 40px #153f3212}
+.cleaner-badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px}
 .c-badge{background:#edf6e7;color:var(--green);font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;border:1px solid #cfe3c4}
-.dropzone{border:2px dashed #9db8a8;background:#f8fbf6;border-radius:18px;padding:28px 20px;text-align:center;transition:.2s;cursor:pointer}
+.dropzone{border:2px dashed #9db8a8;background:#f8fbf6;border-radius:18px;padding:26px 20px;text-align:center;transition:.2s;cursor:pointer}
 .dropzone:hover,.dropzone.dragover{border-color:var(--green);background:#eef7e8}
 .dropzone h3{margin:8px 0 6px;font-size:18px;color:var(--green)}
 .dropzone p{margin:0 0 16px;font-size:14px;color:var(--muted)}
@@ -81,38 +82,53 @@ section{padding:68px 0}
 .limit-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .limit-links a{background:var(--green);color:white;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:750}
 
-.workspace{display:none;margin-top:28px;border-top:1px solid var(--line);padding-top:26px}
-.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px}
-.kpi-card{background:#f7faf5;border:1px solid var(--line);border-radius:14px;padding:15px;text-align:center}
+.workspace{display:none;margin-top:26px;border-top:1px solid var(--line);padding-top:24px}
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px}
+.kpi-card{background:#f7faf5;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
 .kpi-card .k-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-.kpi-card .k-val{font-size:24px;font-weight:900;color:var(--green);margin-top:4px}
-.kpi-card.highlight-kpi{background:#ecfCCB;border-color:#b8e168}
+.kpi-card .k-val{font-size:23px;font-weight:900;color:var(--green);margin-top:4px}
+.kpi-card.highlight-kpi{background:#ecfccb;border-color:#b8e168}
 
-.panel-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:22px 0 12px}
+.stage-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.stage-btn{padding:10px 15px;border-radius:11px;border:1px solid var(--line);background:#f4f7f2;font-size:13px;font-weight:800;color:var(--muted);cursor:pointer;transition:.15s}
+.stage-btn:hover{border-color:var(--green2);color:var(--green)}
+.stage-btn.active{background:var(--green);color:white;border-color:var(--green)}
+
+.stage-pane{display:none}
+.stage-pane.active{display:block}
+
+.panel-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:8px 0 12px}
 .panel-head h3{margin:0;font-size:17px;color:var(--green)}
-.opt-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:700}
-.opt-row label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.panel-sub{font-size:13px;color:var(--muted);margin:0 0 12px}
 
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--white);max-height:420px}
-table.data-tbl{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
-table.data-tbl th{background:var(--green);color:white;font-weight:750;padding:11px 12px;position:sticky;top:0;z-index:2;white-space:nowrap}
-table.data-tbl td{padding:9px 12px;border-bottom:1px solid #edf1ec;vertical-align:middle;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.custom-rule-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f4f8f2;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
+.custom-rule-bar span{font-size:12px;font-weight:800;color:var(--green)}
+.custom-rule-bar select,.custom-rule-bar input{padding:7px 10px;border-radius:8px;border:1px solid #bfd0c3;font-size:12px;font-family:inherit;background:white}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--white);max-height:430px}
+table.data-tbl{width:100%;border-collapse:collapse;font-size:12.5px;text-align:left}
+table.data-tbl th{background:var(--green);color:white;font-weight:750;padding:10px 11px;position:sticky;top:0;z-index:2;white-space:nowrap}
+table.data-tbl th.owner-col{background:#005a9e}
+table.data-tbl td{padding:8px 11px;border-bottom:1px solid #edf1ec;vertical-align:middle;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 table.data-tbl tr:nth-child(even) td{background:#fafcf9}
-select.role-sel{padding:6px 8px;border-radius:8px;border:1px solid #bfd0c3;font-size:12px;font-weight:700;color:var(--green);background:#f8fbf6;cursor:pointer}
+
+select.consent-sel,input.inline-edit{padding:5px 8px;border-radius:7px;border:1px solid #bfd0c3;font-size:12px;font-weight:700;font-family:inherit;background:#f8fbf6}
+input.inline-edit{width:130px;font-weight:600;background:#fffbeb;border-color:#f59e0b}
+input.inline-edit:focus{outline:2px solid var(--green2);background:white}
 
 .tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}
 .tag-ok{background:var(--okbg);color:var(--ok)}
-.tag-fix{background:#e0f2fe;color:#075985}
+.tag-fix{background:var(--bluebg);color:var(--blue)}
 .tag-warn{background:var(--warnbg);color:var(--warn)}
 .tag-err{background:var(--redbg);color:var(--red)}
 
-.tab-bar{display:flex;gap:8px;flex-wrap:wrap}
-.tab-btn{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#f4f7f2;font-size:13px;font-weight:750;color:var(--muted);cursor:pointer}
-.tab-btn.active{background:var(--green);color:white;border-color:var(--green)}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:18px}
+.cat-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fafcf9}
+.cat-card h4{margin:0 0 10px;font-size:14px;color:var(--green)}
 
 .export-bar{margin-top:22px;background:linear-gradient(135deg,#153f32,#1f624b);color:white;border-radius:18px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
 .export-bar h4{margin:0 0 4px;font-size:18px}
-.export-bar p{margin:0;font-size:13px;color:#d7e7dc;max-width:560px}
+.export-bar p{margin:0;font-size:13px;color:#d7e7dc;max-width:600px}
 
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 24px #173c2610}
@@ -171,54 +187,53 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
 <nav>
   <a class="brand" href="#"><span class="logo">EX</span><span>EXCEL DATA HEALTH CHECK</span></a>
   <div class="nav-links">
-    <a href="#live-cleaner">200-Row Live Cleaner</a>
+    <a href="#live-cleaner">200-Row Cleaning Engine</a>
     <a href="#how-it-works">How It Works</a>
     <a href="#get-check">Health Check Workbook</a>
     <a href="#faq">FAQ</a>
   </div>
-  <a class="nav-cta" href="#live-cleaner">Try 200-Row Cleaner ↗</a>
+  <a class="nav-cta" href="#live-cleaner">Try 200-Row Engine ↗</a>
 </nav>
 
 <main>
 <section class="hero" id="top">
   <div>
-    <div class="eyebrow"><span class="dot"></span> Free Excel Diagnostic &amp; Cleaning Suite</div>
+    <div class="eyebrow"><span class="dot"></span> Automated Data Cleaning, Profiling &amp; Governance</div>
     <h1>Is your Excel data quietly <span class="highlight">costing you time?</span></h1>
-    <p>Duplicates, missing details, and inconsistent entries undermine MIS reports and waste hours. Run a 10-minute health check or clean up to <strong>200 rows live in your browser</strong>—no macros required.</p>
+    <p>Duplicates, missing IDs, unstandardized dates, and inconsistent entries undermine MIS reports. Run our 10-minute diagnostic or test our <strong>200-row rule-based Data Cleaning &amp; Profiling Engine</strong> live in your browser.</p>
     <div class="actions">
-      <a class="btn primary" href="#live-cleaner">⚡ Try 200-Row Live Cleaner</a>
+      <a class="btn primary" href="#live-cleaner">⚡ Launch 200-Row Cleaning Engine</a>
       <a class="btn secondary" href="10-Minute_Excel_Data_Health_Check.xlsx" download="10-Minute_Excel_Data_Health_Check.xlsx" onclick="trackEvent('download_health_check')">↓ Free Health Check (.xlsx)</a>
     </div>
-    <div class="micro">100% browser-based privacy • Zero server upload • Works on Windows &amp; Mac</div>
+    <div class="micro">100% browser-based privacy • Raw_Data stays untouched • No macros required</div>
   </div>
-  <div class="mock" aria-label="Illustrative spreadsheet health-check preview">
-    <div class="mocktop"><span class="mocktitle">FIELD CLASSIFICATION ENGINE</span><span class="pill">UP TO 200 ROWS</span></div>
-    <div class="score"><div class="ring"><b>94%</b></div><div><strong>After Automated Cleanup</strong><small>Standardized &amp; deduplicated</small></div></div>
-    <div class="checkrow"><span>Business &amp; Customer Names</span><span class="status ok">✓ Trimmed &amp; Case-Fixed</span></div>
-    <div class="checkrow"><span>Phone Numbers &amp; Emails</span><span class="status ok">✓ Validated &amp; Formatted</span></div>
-    <div class="checkrow"><span>Mixed Date Formats</span><span class="status ok">✓ Normalized YYYY-MM-DD</span></div>
-    <div class="checkrow"><span>Text-Stored Currency</span><span class="status ok">✓ Converted to Numbers</span></div>
-    <div class="checkrow"><span>Duplicate Rows</span><span class="status">● Quarantined for Review</span></div>
-    <div class="mockfoot">Test on your own sample (up to 200 rows) right below.</div>
+  <div class="mock" aria-label="Illustrative data cleaning governance preview">
+    <div class="mocktop"><span class="mocktitle">GOVERNANCE &amp; CLEANING PIPELINE</span><span class="pill">UP TO 200 ROWS</span></div>
+    <div class="score"><div class="ring"><b>99%</b></div><div><strong>Post-Clean Data Health</strong><small>Auto-fixed + exceptions quarantined</small></div></div>
+    <div class="checkrow"><span>Stage 1: Dynamic Rules (VR-001+)</span><span class="status ok">✓ Dual-Consent Ready</span></div>
+    <div class="checkrow"><span>Stage 2: Data Profile &amp; Mapping</span><span class="status ok">✓ Completeness &amp; Uniques</span></div>
+    <div class="checkrow"><span>Stage 3: Ordered Auto-Fix</span><span class="status ok">✓ Trim, Proper, Phone, ISO Date</span></div>
+    <div class="checkrow"><span>Stage 4: Manual Quarantine</span><span class="status">● Inline Edit &amp; Re-Audit</span></div>
+    <div class="mockfoot">Upload your own file (up to 200 rows) or test with sample data below.</div>
   </div>
 </section>
 
 <div class="trust">
-  <span>✓ Auto Field Classification</span><span>✓ No Macros / Safe on Office PCs</span><span>✓ Multi-Sheet .XLSX Export</span><span>✓ 100% In-Browser Privacy</span>
+  <span>✓ Dynamic Rule Synthesis (VR-001+)</span><span>✓ Dual-Consent Governance</span><span>✓ Raw_Data 100% Untouched</span><span>✓ 5-Sheet .XLSX Export</span>
 </div>
 
-<!-- INTERACTIVE 200-ROW DATA CLEANING & FIELD CLASSIFICATION ENGINE -->
+<!-- INTERACTIVE 200-ROW DATA CLEANING, PROFILING & GOVERNANCE ENGINE -->
 <section id="live-cleaner">
   <div class="sectionhead">
     <div class="kicker">Interactive Web Edition (No Macros Required)</div>
-    <h2>Free 200-Row Data Cleaning &amp; Field Classification Engine</h2>
-    <p>Upload an Excel (<code>.xlsx</code>, <code>.xls</code>) or <code>.csv</code> file (up to 200 data rows) to automatically classify columns, standardize formats, remove duplicates, and export a clean workbook.</p>
+    <h2>Free 200-Row Data Cleaning, Profiling &amp; Governance Engine</h2>
+    <p>Upload an Excel (<code>.xlsx</code>, <code>.xls</code>) or <code>.csv</code> file (up to 200 data rows) to synthesize column validation rules, review Owner Consent, standardize formats, quarantine exceptions, and export a 5-sheet governed workbook.</p>
   </div>
 
   <div class="cleaner-shell">
     <div class="cleaner-badges">
-      <span class="c-badge">🔒 Runs 100% in your browser — your file is never uploaded to any server</span>
-      <span class="c-badge">📊 Free Limit: Up to 200 Data Rows</span>
+      <span class="c-badge">🔒 Runs 100% in your browser — Raw_Data never leaves your device</span>
+      <span class="c-badge">📊 Free Web Edition Limit: Up to 200 Data Rows</span>
     </div>
 
     <div class="dropzone" id="dropzone">
@@ -228,7 +243,7 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
       <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display:none" />
       <div class="cleaner-controls">
         <button type="button" class="btn dark-btn" onclick="document.getElementById('fileInput').click()">Select Spreadsheet File</button>
-        <button type="button" class="btn outline-btn" onclick="loadSampleDataset()">Load Sample Messy Dataset (12 Rows)</button>
+        <button type="button" class="btn outline-btn" onclick="loadSampleDataset()">Load Sample Messy Dataset (14 Rows)</button>
         <button type="button" class="btn outline-btn" id="resetBtn" style="display:none" onclick="resetCleaner()">Reset</button>
       </div>
     </div>
@@ -237,7 +252,7 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
       <strong id="limitTitle">200-Row Free Web Edition Limit Reached</strong>
       <span id="limitText"></span>
       <div class="limit-links">
-        <a href="https://wa.me/919922882929?text=Hi%20Hanamant%2C%20I%20tested%20the%20200-row%20Data%20Cleaner%20and%20need%20help%20cleaning%20a%20larger%20spreadsheet." target="_blank" rel="noopener">Discuss Full File Cleanup on WhatsApp ↗</a>
+        <a href="https://wa.me/919922882929?text=Hi%20Hanamant%2C%20I%20tested%20the%20200-row%20Data%20Cleaning%20Engine%20and%20need%20help%20cleaning%20a%20larger%20spreadsheet." target="_blank" rel="noopener">Discuss Full File Cleanup on WhatsApp ↗</a>
         <a href="mailto:dpodpcslpur0@gmail.com?subject=Full%20Excel%20Database%20Cleaning%20Enquiry">Email Sample for Free Audit ↗</a>
       </div>
     </div>
@@ -250,16 +265,16 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
           <div class="k-val" id="kpiRows">0</div>
         </div>
         <div class="kpi-card">
-          <div class="k-label">Cells Standardized</div>
+          <div class="k-label">Active Rules</div>
+          <div class="k-val" id="kpiRules">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="k-label">Cells Auto-Fixed</div>
           <div class="k-val" id="kpiFixed">0</div>
         </div>
         <div class="kpi-card">
-          <div class="k-label">Duplicates Removed</div>
-          <div class="k-val" id="kpiDupes">0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="k-label">Exceptions Flagged</div>
-          <div class="k-val" id="kpiFlags">0</div>
+          <div class="k-label">Manual Quarantine</div>
+          <div class="k-val" id="kpiManual">0</div>
         </div>
         <div class="kpi-card highlight-kpi">
           <div class="k-label">Health Score Shift</div>
@@ -267,53 +282,136 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
         </div>
       </div>
 
-      <!-- Tier 1: Field Classification & Consensus Review -->
-      <div class="panel-head">
-        <h3>Tier 1: Automatic Field Classification &amp; Rule Review</h3>
-        <div class="opt-row">
-          <label><input type="checkbox" id="dedupeToggle" checked onchange="reprocessWithCurrentRoles()" /> Remove duplicate rows (keep first)</label>
-          <button type="button" class="btn outline-btn" style="padding:7px 14px;font-size:12px" onclick="reprocessWithCurrentRoles()">↻ Re-Run Classification &amp; Clean</button>
-        </div>
-      </div>
-      <div class="tbl-wrap">
-        <table class="data-tbl">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Column Header</th>
-              <th>Detected / Approved Field Type</th>
-              <th>Sample Raw Value</th>
-              <th>Completeness</th>
-              <th>Standardization Applied</th>
-            </tr>
-          </thead>
-          <tbody id="schemaBody"></tbody>
-        </table>
+      <!-- 4-Stage Navigation Tabs -->
+      <div class="stage-tabs">
+        <button type="button" class="stage-btn active" id="btnStage1" onclick="switchStage('stage1')">Stage 1: Data_Rules &amp; Consensus (<span id="cntRules">0</span>)</button>
+        <button type="button" class="stage-btn" id="btnStage2" onclick="switchStage('stage2')">Stage 2: Data_Profile &amp; Mapping</button>
+        <button type="button" class="stage-btn" id="btnStage3" onclick="switchStage('stage3')">Stage 3: Cleaned_Data (<span id="cntClean">0</span>)</button>
+        <button type="button" class="stage-btn" id="btnStage4" onclick="switchStage('stage4')">Stage 4: Manual_Correction_Records (<span id="cntManual">0</span>)</button>
       </div>
 
-      <!-- Tier 2 & 3: Live Data Preview -->
-      <div class="panel-head">
-        <h3>Tier 2 &amp; 3: Cleaned Records &amp; Audit Exceptions (Previewing up to 30 rows)</h3>
-        <div class="tab-bar">
-          <button type="button" class="tab-btn active" id="tabClean" onclick="switchPreviewTab('clean')">Cleaned Data (<span id="cleanCountLbl">0</span>)</button>
-          <button type="button" class="tab-btn" id="tabExceptions" onclick="switchPreviewTab('exceptions')">Flagged Exceptions &amp; Duplicates (<span id="excCountLbl">0</span>)</button>
+      <!-- STAGE 1: DATA_RULES & DUAL-CONSENT EVALUATOR -->
+      <div class="stage-pane active" id="stage1">
+        <div class="panel-head">
+          <h3>Stage 1: Synthesized Validation Rules &amp; Owner Consent (<code>tbl_DataRules</code>)</h3>
+          <button type="button" class="btn dark-btn sm-btn" onclick="runFullPipeline()">↻ Evaluate Consensus &amp; Execute Cleaning</button>
+        </div>
+        <p class="panel-sub">Blue headers indicate Owner Input fields. Change <strong>Owner_Consent</strong> (<code>Approved</code>, <code>Rejected</code>, <code>Needs Clarification</code>) or add a custom rule below, then re-run.</p>
+
+        <div class="custom-rule-bar">
+          <span>+ Add Custom Rule:</span>
+          <select id="newRuleCol"></select>
+          <select id="newRuleExpr">
+            <option value="<>EMPTY">&lt;&gt;EMPTY (Must not be blank)</option>
+            <option value="UNIQUE">UNIQUE (Globally unique values)</option>
+            <option value="ISDATE">ISDATE (Valid calendar date)</option>
+            <option value="<=TODAY">&lt;=TODAY (Not a future date)</option>
+            <option value="PROPER">PROPER (Auto-Fix Proper Case)</option>
+            <option value="UPPER">UPPER (Auto-Fix UPPERCASE)</option>
+            <option value="TRIM_AND_CLEAN">TRIM_AND_CLEAN (Auto-Fix Spaces)</option>
+            <option value="REGEX">Custom Regex (^...$)</option>
+          </select>
+          <input type="text" id="newRuleRegex" placeholder="e.g. ^[0-9]{6}$" style="display:none;width:150px" />
+          <input type="text" id="newRuleDesc" placeholder="Rule description (optional)" style="width:200px" />
+          <button type="button" class="btn outline-btn sm-btn" onclick="addCustomRule()">Add Rule</button>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="data-tbl">
+            <thead>
+              <tr>
+                <th class="owner-col">Target_Column</th>
+                <th class="owner-col">Data_Rule_Desc</th>
+                <th class="owner-col">Rule_Expression</th>
+                <th class="owner-col">Is_AutoFix</th>
+                <th class="owner-col">Owner_Consent</th>
+                <th>Rule_ID</th>
+                <th>Order</th>
+                <th>Rule_Type</th>
+                <th>Severity</th>
+                <th>Rows_Failing</th>
+                <th>Agreement_Status</th>
+              </tr>
+            </thead>
+            <tbody id="rulesBody"></tbody>
+          </table>
         </div>
       </div>
-      <div class="tbl-wrap">
-        <table class="data-tbl">
-          <thead id="previewHead"></thead>
-          <tbody id="previewBody"></tbody>
-        </table>
+
+      <!-- STAGE 2: DATA_PROFILE & CATEGORICAL STANDARDIZATION MAPPING -->
+      <div class="stage-pane" id="stage2">
+        <div class="panel-head">
+          <h3>Stage 2 &amp; 4: Field Completeness, Uniqueness &amp; Quality Status (<code>Data_Profile</code>)</h3>
+          <div class="actions">
+            <button type="button" class="btn outline-btn sm-btn" id="profToggleBtn" onclick="toggleProfileSource()">Viewing: Baseline (Raw_Data) — Switch to Post-Clean</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="data-tbl">
+            <thead>
+              <tr>
+                <th>FieldName</th>
+                <th>Total</th>
+                <th>Blank</th>
+                <th>% Complete</th>
+                <th>Only Unique</th>
+                <th>Dup Groups</th>
+                <th>Dup Excess</th>
+                <th>Validation Failures</th>
+                <th>Quality Status</th>
+              </tr>
+            </thead>
+            <tbody id="profileBody"></tbody>
+          </table>
+        </div>
+
+        <div id="catMappingSection" style="display:none">
+          <div class="panel-head" style="margin-top:22px">
+            <h3>Categorical Field Standardization Mapping (<code>Suggested_Replacement</code> &amp; <code>Owners_Suggestion</code>)</h3>
+            <button type="button" class="btn dark-btn sm-btn" onclick="runFullPipeline()">↻ Apply Owner Suggestions &amp; Re-Clean</button>
+          </div>
+          <p class="panel-sub">Enter a custom replacement in <strong>Owners_Suggestion</strong> (e.g., mapping <code>Bombay</code> → <code>Mumbai</code> or <code>M</code> → <code>Male</code>) to override the automatic Proper Case suggestion.</p>
+          <div class="cat-grid" id="catGrid"></div>
+        </div>
+      </div>
+
+      <!-- STAGE 3: CLEANED_DATA -->
+      <div class="stage-pane" id="stage3">
+        <div class="panel-head">
+          <h3>Stage 3: Governed Output Dataset (<code>Cleaned_Data</code> — Previewing up to 40 rows)</h3>
+          <span class="tag tag-ok">Source Raw_Data: 100% Untouched</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="data-tbl">
+            <thead id="cleanHead"></thead>
+            <tbody id="cleanBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- STAGE 4: MANUAL_CORRECTION_RECORDS (CUMULATIVE QUARANTINE & RE-INTEGRATION) -->
+      <div class="stage-pane" id="stage4">
+        <div class="panel-head">
+          <h3>Stage 4: Quarantined Records Requiring Manual Action (<code>Manual_Correction_Records</code>)</h3>
+          <button type="button" class="btn dark-btn sm-btn" onclick="reintegrateManualEdits()">↻ Re-Integrate Inline Edits &amp; Re-Run Cycle</button>
+        </div>
+        <p class="panel-sub">Edit any flagged cell directly below and click <strong>Re-Integrate Inline Edits &amp; Re-Run Cycle</strong> to merge your fixes into <code>Cleaned_Data</code> and re-verify rules (Phase 0 loop).</p>
+        <div class="tbl-wrap">
+          <table class="data-tbl">
+            <thead id="manualHead"></thead>
+            <tbody id="manualBody"></tbody>
+          </table>
+        </div>
       </div>
 
       <!-- Export & Conversion Bar -->
       <div class="export-bar">
         <div>
-          <h4>Your Cleaned Multi-Sheet Excel Workbook Is Ready</h4>
-          <p>Includes 3 sheets: <strong>Cleaned_Data</strong> (ready-to-use records), <strong>Field_Classification</strong> (column audit), and <strong>Exceptions_Report</strong> (duplicates &amp; invalid entries needing review).</p>
+          <h4>Download Governed Multi-Sheet Excel Workbook (.xlsx)</h4>
+          <p>Exports all 5 engine sheets: <strong>Cleaned_Data</strong>, <strong>Data_Rules</strong>, <strong>Data_Profile</strong>, <strong>Manual_Correction_Records</strong>, and <strong>Cleaned_DataProfile</strong>.</p>
         </div>
         <div class="actions">
-          <button type="button" class="btn primary" onclick="exportCleanedWorkbook()">↓ Download Cleaned Excel (.xlsx)</button>
+          <button type="button" class="btn primary" onclick="exportGovernedWorkbook()">↓ Download Cleaned Workbook (.xlsx)</button>
         </div>
       </div>
     </div>
@@ -324,18 +422,18 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
   <div class="sectionhead"><div class="kicker">What could be hiding in your spreadsheet?</div><h2>Small data issues can create big business headaches.</h2><p>A quick review can help you identify areas that deserve attention.</p></div>
   <div class="cards">
     <article class="card"><div class="ico">♻️</div><h3>Duplicate records</h3><p>The same customer, supplier or item appears more than once, making counts and follow-ups unreliable.</p></article>
-    <article class="card"><div class="ico">🧩</div><h3>Missing information</h3><p>Blank names, contact details, dates or codes can slow down daily work and reporting.</p></article>
-    <article class="card"><div class="ico">📊</div><h3>Inconsistent entries</h3><p>Different spellings, formats and categories can make sorting, matching and summaries harder.</p></article>
+    <article class="card"><div class="ico">🧩</div><h3>Missing information</h3><p>Blank IDs, contact details, dates or codes can slow down daily work and reporting.</p></article>
+    <article class="card"><div class="ico">📊</div><h3>Inconsistent entries</h3><p>Different spellings, date formats and categories can make sorting, matching and MIS summaries harder.</p></article>
   </div>
 </section>
 
 <section class="how" id="how-it-works">
   <div class="wrap">
-    <div class="sectionhead"><div class="kicker">Simple by design</div><h2>Get a useful first look in 10 minutes.</h2><p>Diagnose your spreadsheet or test automated cleanup on up to 200 rows.</p></div>
+    <div class="sectionhead"><div class="kicker">4-Stage Governance Workflow</div><h2>Clean data with full transparency and audit trails.</h2><p>Your raw source records stay untouched while every fix and exception is documented.</p></div>
     <div class="steps">
-      <article class="step"><div class="num">01 / DIAGNOSE</div><h3>Run the 10-minute health check</h3><p>Download the free Excel diagnostic checklist or upload a 200-row sample into the live cleaner above.</p></article>
-      <article class="step"><div class="num">02 / STANDARDIZE</div><h3>Review field classifications</h3><p>Verify detected column types (names, phones, emails, dates, amounts) and download your cleaned workbook.</p></article>
-      <article class="step"><div class="num">03 / SCALE UP</div><h3>Clean your master database</h3><p>Have 500 to 5,000+ messy rows or recurring MIS reports? Share an anonymized sample for a free professional audit.</p></article>
+      <article class="step"><div class="num">01 / SYNTHESIZE &amp; AGREE</div><h3>Generate &amp; approve rules</h3><p>The engine inspects your columns, creates rule IDs (VR-001+), and lets you approve, waive, or add custom rules.</p></article>
+      <article class="step"><div class="num">02 / PROFILE &amp; AUTO-FIX</div><h3>Standardize formats safely</h3><p>Auto-fix rules execute in strict order (trimming spaces, Proper Case, 10-digit phones, ISO YYYY-MM-DD dates).</p></article>
+      <article class="step"><div class="num">03 / QUARANTINE &amp; SCALE</div><h3>Resolve exceptions &amp; scale up</h3><p>Rows failing validation are quarantined for review. Have 500 to 5,000+ rows? Contact Hanamant Mali for full cleanup.</p></article>
     </div>
   </div>
 </section>
@@ -350,10 +448,10 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
 <section id="faq">
   <div class="sectionhead"><div class="kicker">A few quick answers</div><h2>Frequently asked questions</h2></div>
   <div class="faq">
-    <details><summary>Is my spreadsheet data safe when I use the 200-row browser cleaner?</summary><p>Yes. All file reading, field classification, and cleaning happen 100% locally inside your web browser. Your spreadsheet is never uploaded to any external server.</p></details>
-    <details><summary>Why is the web cleaner limited to 200 rows?</summary><p>The 200-row web edition lets you test automated field classification and cleanup immediately without installing macros. If you have larger files (500 to 5,000+ rows) or complex multi-sheet reconciliations, contact Hanamant Mali for full-scale cleanup and MIS automation.</p></details>
-    <details><summary>Do I need to enable Excel macros to use the web tool?</summary><p>No. Unlike macro-enabled workbooks, the browser cleaner runs in pure JavaScript and exports a standard macro-free <code>.xlsx</code> file that opens cleanly on any Windows or Mac computer.</p></details>
-    <details><summary>Can I share my business data for professional help?</summary><p>If you request a professional review for a larger file, share only an anonymized sample with confidential personal or financial identifiers removed.</p></details>
+    <details><summary>Is my spreadsheet data safe when I use the 200-row browser engine?</summary><p>Yes. All rule synthesis, profiling, cleaning, and Excel generation happen 100% locally inside your web browser. Your spreadsheet is never uploaded to any external server.</p></details>
+    <details><summary>Why is the web edition limited to 200 rows?</summary><p>The 200-row browser edition lets you test automated rule generation and data cleaning immediately without enabling macros. If you have larger files (500 to 5,000+ rows) or recurring MIS automation needs, contact Hanamant Mali for full-scale support.</p></details>
+    <details><summary>How does the Dual-Consent Owner_Consent column work?</summary><p>Every synthesized rule is listed in <code>Data_Rules</code>. Rules marked <strong>Approved</strong> run automatically; rules marked <strong>Rejected</strong> (such as shared phone numbers by default) are waived; and rules marked <strong>Needs Clarification</strong> stay paused until resolved.</p></details>
+    <details><summary>Can I share my business data for professional help?</summary><p>If you request a professional review for a larger dataset, share only an anonymized sample with confidential personal or financial identifiers removed.</p></details>
   </div>
 </section>
 </main>
@@ -368,24 +466,19 @@ footer{background:#102f27;color:#c9d9ce;padding:34px 0;margin-top:60px}
 
 <script>
 const MAX_TRIAL_ROWS = 200;
+
 let rawHeaders = [];
-let rawWorkingRows = [];
+let rawRows = [];         // 100% Untouched source rows (up to 200)
+let workingCleanRows = []; // Cumulative cleaned rows (retains inline manual edits across cycles)
 let totalSourceRows = 0;
 let sourceFileName = "Dataset";
-let columnRoles = [];
-let lastRunResult = null;
-let currentPreviewTab = "clean";
 
-const ROLE_OPTIONS = [
-  { value: "name", label: "Business / Person Name" },
-  { value: "phone", label: "Phone Number" },
-  { value: "email", label: "Email Address" },
-  { value: "date", label: "Date" },
-  { value: "currency", label: "Currency / Numeric Amount" },
-  { value: "city", label: "City / Geography" },
-  { value: "tax_id", label: "Tax / GST / ID Code" },
-  { value: "text", label: "Category / General Text" }
-];
+let dataRules = [];
+let catMappings = {};      // { colName: [ { uniqueVal, count, suggested, ownerSug } ] }
+let baselineProfile = [];
+let postCleanProfile = [];
+let manualRecords = [];    // [ { sourceRowIdx, details, rowValues } ]
+let showingPostCleanProfile = false;
 
 function trackEvent(eventName, params) {
   if (typeof gtag === "function") {
@@ -414,6 +507,9 @@ fileInput.addEventListener("change", (e) => {
     handleFileUpload(e.target.files[0]);
   }
 });
+document.getElementById("newRuleExpr").addEventListener("change", (e) => {
+  document.getElementById("newRuleRegex").style.display = e.target.value === "REGEX" ? "inline-block" : "none";
+});
 
 function handleFileUpload(file) {
   if (typeof XLSX === "undefined") {
@@ -426,10 +522,10 @@ function handleFileUpload(file) {
     try {
       const data = new Uint8Array(evt.target.result);
       const wb = XLSX.read(data, { type: "array", raw: false });
-      const firstSheetName = wb.SheetNames[0];
-      const ws = wb.Sheets[firstSheetName];
+      const targetSheet = wb.SheetNames.includes("Raw_Data") ? "Raw_Data" : wb.SheetNames[0];
+      const ws = wb.Sheets[targetSheet];
       const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "", raw: false });
-      initializeDataset(matrix);
+      initializeEngine(matrix);
       trackEvent("run_200_row_cleaner", { source: "file_upload", total_rows: totalSourceRows });
     } catch (err) {
       alert("Could not read this file. Please ensure it is a valid .xlsx, .xls, or .csv spreadsheet.");
@@ -439,29 +535,30 @@ function handleFileUpload(file) {
 }
 
 function loadSampleDataset() {
-  sourceFileName = "Sample_SMB_Customer_Records";
+  sourceFileName = "Sample_Customer_Records";
   const sampleMatrix = [
-    ["Customer Name", "Mobile Number", "Email ID", "Invoice Date", "Invoice Amount", "City", "GSTIN"],
-    ["  abc traders pvt ltd ", "+91 98220-11223", "Accounts@ABCTraders.COM ", "14/03/2026", "Rs. 18,500/-", "pune ", "27aabca1234f1z5"],
-    ["ABC Traders Pvt Ltd", "9822011223", "accounts@abctraders.com", "2026-03-14", "18500", "PUNE", "27AABCA1234F1Z5"],
-    ["shree ganesh medicals", "09922882929", "shreeganesh@gmail.com", "02-04-2026", "₹ 7,250.00", "solapur", "27AAECS5678G1Z2"],
-    ["Apex   Engineering Works", "985012345", "info@apexeng..in", "19/04/2026", "24,900", "Mumbai ", "27AABCA9988H1Z1"],
-    ["mehta diagnostic lab", "91-9765432109", "billing@mehtalab.org", "2026/05/08", "Rs 12,400", "  nashik", ""],
-    ["Kiran Enterprises", "98230 55667", "", "15-May-2026", "9,800/-", "Pune", "27AAACK4321M1Z9"],
-    ["  kiran enterprises ", "9823055667", "sales@kiranent.in", "15/05/2026", "9800", "pune", "27AAACK4321M1Z9"],
-    ["Deccan Agro Distributors", "9422011998", "orders@deccanagro.co.in", "31/02/2026", "31,200", "Kolhapur", "27AABCD7766P1Z4"],
-    ["Saraswati Poly Clinic", "9881122334", "desk@saraswaticlinic.in", "22-06-2026", "TBD", "Satara ", ""],
-    ["Global Logistics   India", "(020) 24455667", "ops@globallogistics.in", "2026-07-11", "₹ 45,000", "PUNE", "27AABCG1122Q1Z8"],
-    ["Narmada Hardware Store", "9890077889", "narmada.hw@gmail.com", "09/08/2026", "6,350", "Sangli", "27AAACN3344R1Z3"],
-    ["Modern Dairy & Foods", "9766012345", "contact@moderndairy.in", "18/08/2026", "14,750/-", "ahmednagar", "27AABCM5566S1Z7"]
+    ["Customer_ID", "Name", "Mobile", "Email", "City", "Date_Joined", "Gender"],
+    ["20001", "  ayaan gupta ", "+91 90205-61306", "Ayaan.Gupta1@Gmail.com ", "bengaluru ", "14-02-2020", "F"],
+    ["20002", "Anita Kulkarni", "7172010467", "anita.kulkarni2@gmail.com", "Chennai", "2025-02-26", "Unknown"],
+    ["20003", "rahul chavan", "08691657853", "rahul.chavan3 @outlook.com", "jaipur", "21/07/2019", "F"],
+    ["20004", "Sachin Kumar", "6123410703", "sachin.kumar4@rediffmail.com", "Aurangabad", "2020-03-08", "O"],
+    ["20005", "Sunita Singh", "919345882545", "sunita.singh5@gmail.com", "BENGALURU", "12-07-2025", "M"],
+    ["20006", "Aarav Chavan", "9677518608", "aarav.chavan6@company.co.in", "Nagpur", "2019-07-17", "O"],
+    ["20007", "Kavya Kulkarni", "7258855685", "kavya.kulkarni7@rediffmail.com", "indore", "31-07-2020", "M"],
+    ["20008", "Sunita Gupta", "9239970452", "sunita.gupta8@hotmail.com", "Solapur", "2026-04-14", "Male"],
+    ["", "Ajay Singh", "9186322634", "ajay.singh50@yahoo.com", "Bombay", "2024-03-20", "F"],
+    ["20010", "Suresh Shah", "8888243241", "", "Poona", "26-05-2023", "Male"],
+    ["20011", "Sneha Mali", "98220123", "sneha.mali11@gmail.com", " Nashik ", "2024-02-30", "Female"],
+    ["20011", "Sneha Mali Duplicate", "9822012345", "sneha.mali11@gmail.com", "Nashik", "15-08-2023", "F"],
+    ["20013", "Meera Joshi", "98230 11223", "meera.joshi@invalid..com", "surat", "10/11/2024", "F"],
+    ["20014", "Vikram Deshmukh", "9850099887", "vikram.d@company.in", "pune", "2025-01-19", "M"]
   ];
-  initializeDataset(sampleMatrix);
-  trackEvent("run_200_row_cleaner", { source: "sample_dataset", total_rows: 12 });
+  initializeEngine(sampleMatrix);
+  trackEvent("run_200_row_cleaner", { source: "sample_dataset", total_rows: 14 });
 }
 
-function initializeDataset(matrix) {
-  // Find first non-empty row as header
-  let headerIdx = matrix.findIndex(r => r.some(c => String(c || "").trim() !== ""));
+function initializeEngine(matrix) {
+  const headerIdx = matrix.findIndex(r => r.some(c => String(c || "").trim() !== ""));
   if (headerIdx === -1 || matrix.length <= headerIdx + 1) {
     alert("The uploaded sheet appears empty or has no data rows beneath the header.");
     return;
@@ -493,438 +590,1139 @@ function initializeDataset(matrix) {
     });
 
   totalSourceRows = allDataRows.length;
-  rawWorkingRows = allDataRows.slice(0, MAX_TRIAL_ROWS);
+  rawRows = allDataRows.slice(0, MAX_TRIAL_ROWS);
+  workingCleanRows = rawRows.map(r => [...r]);
 
-  // Show/hide 200-row limit notice
+  // 200-Row Limit Banner
   const limitAlert = document.getElementById("limitAlert");
   if (totalSourceRows > MAX_TRIAL_ROWS) {
     limitAlert.style.display = "block";
     document.getElementById("limitTitle").textContent =
-      `200-Row Trial Limit Active (${totalSourceRows.toLocaleString()} Data Rows Detected)`;
+      `200-Row Free Web Edition Limit Active (${totalSourceRows.toLocaleString()} Data Rows Detected)`;
     document.getElementById("limitText").textContent =
-      `Your file contains ${totalSourceRows.toLocaleString()} data rows. This free browser edition processed the first ${MAX_TRIAL_ROWS} rows. Need your complete file (up to 5,000+ rows) cleaned and reconciled?`;
+      `Your file has ${totalSourceRows.toLocaleString()} data rows. This free browser edition loaded the first ${MAX_TRIAL_ROWS} rows. Need your full file (up to 5,000+ rows) cleaned and audited?`;
   } else {
     limitAlert.style.display = "none";
   }
 
-  // Tier 1: Auto-classify columns
-  columnRoles = rawHeaders.map((header, colIdx) => detectColumnRole(header, rawWorkingRows.map(r => r[colIdx])));
+  // Populate custom rule column dropdown
+  const colSel = document.getElementById("newRuleCol");
+  colSel.innerHTML = rawHeaders.map(h => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join("");
 
+  // Stage 1: Synthesize Rules (mirrors GenerateAndAuditRules in Module1)
+  synthesizeRulesFromRaw();
+
+  // Stage 2: Build Categorical Mapping Defaults
+  buildCategoricalMappings();
+
+  // Run Consensus + Cleaning + Profiles
+  showingPostCleanProfile = false;
   document.getElementById("resetBtn").style.display = "inline-flex";
   document.getElementById("workspace").style.display = "block";
-  reprocessWithCurrentRoles();
+  runFullPipeline();
 }
 
-function detectColumnRole(header, values) {
-  const h = header.toLowerCase();
-  const nonEmpty = values.map(v => v.trim()).filter(v => v !== "");
-  const sample = nonEmpty.slice(0, 40);
-
-  if (/\b(e-?mail|mail)\b/.test(h)) return "email";
-  if (/\b(phone|mobile|mob|contact|whatsapp|tel|cell)\b/.test(h)) return "phone";
-  if (/\b(date|dob|dt|joined|created|invoice_dt)\b/.test(h)) return "date";
-  if (/\b(amount|amt|price|total|revenue|cost|balance|salary|qty|quantity|rate|fee|value)\b/.test(h)) return "currency";
-  if (/\b(gst|gstin|pan|sku|code|id|tin|aadhaar|reg)\b/.test(h)) return "tax_id";
-  if (/\b(city|state|district|location|branch|area|town|country)\b/.test(h)) return "city";
-  if (/\b(name|customer|client|supplier|vendor|party|patient|company|person)\b/.test(h)) return "name";
-
-  if (sample.length === 0) return "text";
-
-  let emailHits = 0, phoneHits = 0, dateHits = 0, numHits = 0;
-  for (const val of sample) {
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(val)) emailHits++;
-    const digitsOnly = val.replace(/[\s\-()+.]/g, "");
-    if (/^\d{8,14}$/.test(digitsOnly) && !/[./]/.test(val)) phoneHits++;
-    if (parseFlexibleDate(val) !== null) dateHits++;
-    const numClean = val.replace(/^(rs\.?|inr|₹|\$)\s*/i, "").replace(/\/-$/, "").replace(/,/g, "").trim();
-    if (numClean !== "" && !isNaN(Number(numClean))) numHits++;
-  }
-
-  const ratio = (n) => n / sample.length;
-  if (ratio(emailHits) >= 0.5) return "email";
-  if (ratio(phoneHits) >= 0.5) return "phone";
-  if (ratio(dateHits) >= 0.5) return "date";
-  if (ratio(numHits) >= 0.6) return "currency";
-  return "text";
+function formatRuleID(num) {
+  return "VR-" + String(num).padStart(3, "0");
 }
 
-function toTitleCaseSmart(str) {
-  const keepUpper = new Set(["LLP", "GST", "USA", "UK", "UAE", "IT", "HR", "MIS", "CA", "ID"]);
+function toProperCase(str) {
   return str
-    .split(" ")
-    .map(word => {
-      const upper = word.toUpperCase();
-      if (keepUpper.has(upper)) return upper;
-      if (upper === "PVT" || upper === "PVT.") return "Pvt";
-      if (upper === "LTD" || upper === "LTD.") return "Ltd";
-      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-    })
-    .join(" ");
+    .toLowerCase()
+    .replace(/(^|[\s\-/])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
 }
 
 function parseFlexibleDate(val) {
-  const s = val.trim();
+  const s = String(val || "").trim();
   if (!s) return null;
 
-  // Excel serial number (e.g., 44000 - 60000)
+  // Excel serial date
   if (/^\d{5}$/.test(s)) {
     const serial = Number(s);
     if (serial >= 25569 && serial <= 73050) {
-      const utcDays = serial - 25569;
-      const d = new Date(utcDays * 86400 * 1000);
-      if (!isNaN(d.getTime())) {
-        return d.toISOString().slice(0, 10);
-      }
+      const d = new Date((serial - 25569) * 86400 * 1000);
+      if (!isNaN(d.getTime())) return d;
     }
   }
 
   // YYYY-MM-DD or YYYY/MM/DD
   let m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
   if (m) {
-    return buildValidIsoDate(Number(m[1]), Number(m[2]), Number(m[3]));
+    return buildValidUTCDate(Number(m[1]), Number(m[2]), Number(m[3]));
   }
 
-  // DD/MM/YYYY or DD-MM-YYYY or MM/DD/YYYY
+  // DD-MM-YYYY or DD/MM/YYYY or MM/DD/YYYY
   m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
   if (m) {
     const p1 = Number(m[1]), p2 = Number(m[2]), yr = Number(m[3]);
-    if (p1 > 12) return buildValidIsoDate(yr, p2, p1);
-    if (p2 > 12) return buildValidIsoDate(yr, p1, p2);
-    return buildValidIsoDate(yr, p2, p1); // Default DD/MM/YYYY
+    if (p1 > 12) return buildValidUTCDate(yr, p2, p1);
+    if (p2 > 12) return buildValidUTCDate(yr, p1, p2);
+    return buildValidUTCDate(yr, p2, p1);
   }
 
-  // DD-MMM-YYYY (e.g., 15-May-2026)
+  // DD-MMM-YYYY
   const months = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
   m = s.match(/^(\d{1,2})[-/\s]([a-zA-Z]{3,9})[-/\s](\d{4})$/);
   if (m) {
     const mon = months[m[2].slice(0, 3).toLowerCase()];
-    if (mon) return buildValidIsoDate(Number(m[3]), mon, Number(m[1]));
+    if (mon) return buildValidUTCDate(Number(m[3]), mon, Number(m[1]));
   }
-
   return null;
 }
 
-function buildValidIsoDate(year, month, day) {
+function buildValidUTCDate(year, month, day) {
   if (year < 1900 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) return null;
   const d = new Date(Date.UTC(year, month - 1, day));
   if (d.getUTCFullYear() === year && d.getUTCMonth() === month - 1 && d.getUTCDate() === day) {
-    return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    return d;
   }
   return null;
 }
 
-function cleanCellByRole(rawVal, role, headerName) {
-  const base = String(rawVal ?? "").replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
-  let changed = base !== String(rawVal ?? "");
-  let flag = "";
-
-  if (base === "") {
-    if (["name", "phone", "email", "currency", "date"].includes(role)) {
-      flag = `Missing ${headerName}`;
-    }
-    return { value: "", changed, flag };
-  }
-
-  if (role === "name" || role === "city") {
-    const formatted = toTitleCaseSmart(base);
-    if (formatted !== base) changed = true;
-    return { value: formatted, changed, flag };
-  }
-
-  if (role === "phone") {
-    let digits = base.replace(/[\s\-()+.]/g, "");
-    if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
-    if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
-    if (digits !== base) changed = true;
-    if (!/^\d{10}$/.test(digits)) {
-      flag = `Invalid Phone (${headerName})`;
-    }
-    return { value: digits, changed, flag };
-  }
-
-  if (role === "email") {
-    const formatted = base.replace(/\s+/g, "").toLowerCase();
-    if (formatted !== base) changed = true;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(formatted)) {
-      flag = `Invalid Email (${headerName})`;
-    }
-    return { value: formatted, changed, flag };
-  }
-
-  if (role === "date") {
-    const iso = parseFlexibleDate(base);
-    if (iso) {
-      if (iso !== base) changed = true;
-      return { value: iso, changed, flag };
-    } else {
-      return { value: base, changed, flag: `Invalid Date (${headerName})` };
-    }
-  }
-
-  if (role === "currency") {
-    const stripped = base.replace(/^(rs\.?|inr|₹|\$)\s*/i, "").replace(/\/-$/, "").replace(/,/g, "").trim();
-    if (stripped !== "" && !isNaN(Number(stripped))) {
-      const numVal = Number(stripped);
-      if (String(numVal) !== base) changed = true;
-      return { value: numVal, changed, flag };
-    } else {
-      return { value: base, changed, flag: `Non-Numeric Amount (${headerName})` };
-    }
-  }
-
-  if (role === "tax_id") {
-    const formatted = base.replace(/\s+/g, "").toUpperCase();
-    if (formatted !== base) changed = true;
-    return { value: formatted, changed, flag };
-  }
-
-  return { value: base, changed, flag };
+function formatISODate(d) {
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
 }
 
-function reprocessWithCurrentRoles() {
-  const removeDupes = document.getElementById("dedupeToggle").checked;
-  let cellsStandardized = 0;
-  let rawIssueCells = 0;
-  const totalCells = rawWorkingRows.length * rawHeaders.length;
+function getTodayUTC() {
+  const now = new Date();
+  return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+}
 
-  // Identify key columns for deduplication
-  let keyIndices = columnRoles
-    .map((r, idx) => (["name", "phone", "email", "tax_id"].includes(r) ? idx : -1))
-    .filter(idx => idx !== -1);
-  if (keyIndices.length === 0) {
-    keyIndices = rawHeaders.map((_, idx) => idx);
-  }
+// Stage 1: Exact port of Module1 GenerateAndAuditRules
+function synthesizeRulesFromRaw() {
+  dataRules = [];
+  let ruleCounter = 0;
+  const todayUTC = getTodayUTC();
 
-  const seenSignatures = new Set();
-  const cleanedRows = [];
-  const exceptionRows = [];
-  let dupesCount = 0;
+  rawHeaders.forEach((colName, cIdx) => {
+    const uCol = colName.toUpperCase().trim();
+    let blankCnt = 0;
+    let wsIssueCnt = 0;
+    let caseIssueCnt = 0;
+    let phoneFmtCnt = 0;
+    let phoneInvalidCnt = 0;
+    let emailSpaceCnt = 0;
+    let emailInvalidCnt = 0;
+    let dateFmtCnt = 0;
+    let dateInvalidCnt = 0;
+    let dateFutureCnt = 0;
+    let numFmtCnt = 0;
+    let numInvalidCnt = 0;
+    const dictUnq = new Map();
 
-  rawWorkingRows.forEach((row, rIdx) => {
-    const cleanedRow = [];
-    const rowFlags = [];
+    rawRows.forEach(row => {
+      const valStr = String(row[cIdx] ?? "");
+      const trimStr = valStr.trim();
 
-    row.forEach((cellVal, cIdx) => {
-      const role = columnRoles[cIdx];
-      const res = cleanCellByRole(cellVal, role, rawHeaders[cIdx]);
-      if (res.changed) {
-        cellsStandardized++;
-        rawIssueCells++;
+      if (trimStr.length === 0) {
+        blankCnt++;
+      } else {
+        if (valStr !== trimStr || valStr.includes("\u00A0") || /[\x00-\x1F]/.test(valStr)) {
+          wsIssueCnt++;
+        }
+        dictUnq.set(trimStr, (dictUnq.get(trimStr) || 0) + 1);
+
+        if (uCol.includes("NAME") || uCol.includes("CITY")) {
+          if (trimStr !== toProperCase(trimStr)) caseIssueCnt++;
+        } else if (uCol.includes("MOBILE") || uCol.includes("PHONE")) {
+          let clnPh = trimStr.replace(/[\s\-().]/g, "");
+          if (clnPh !== trimStr) phoneFmtCnt++;
+          if (clnPh.startsWith("+91")) {
+            clnPh = clnPh.slice(3); phoneFmtCnt++;
+          } else if (clnPh.startsWith("0")) {
+            clnPh = clnPh.slice(1); phoneFmtCnt++;
+          } else if (clnPh.startsWith("91") && clnPh.length > 10) {
+            clnPh = clnPh.slice(2); phoneFmtCnt++;
+          }
+          if (!/^\d{10}$/.test(clnPh)) phoneInvalidCnt++;
+        } else if (uCol.includes("EMAIL")) {
+          const clnEm = trimStr.replace(/\s+/g, "");
+          if (clnEm !== trimStr) emailSpaceCnt++;
+          if (!/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(clnEm)) emailInvalidCnt++;
+        } else if (uCol.includes("DATE")) {
+          const dtVal = parseFlexibleDate(trimStr);
+          if (!dtVal) {
+            dateInvalidCnt++;
+          } else {
+            if (formatISODate(dtVal) !== trimStr) dateFmtCnt++;
+            if (dtVal.getTime() > todayUTC.getTime()) dateFutureCnt++;
+          }
+        } else if (uCol.includes("AMOUNT") || uCol.includes("PRICE") || uCol.includes("TOTAL") || uCol.includes("SALARY") || uCol.includes("QTY")) {
+          const stripped = trimStr.replace(/^(rs\.?|inr|₹|\$)\s*/i, "").replace(/\/-$/, "").replace(/,/g, "").trim();
+          if (stripped === "" || isNaN(Number(stripped))) numInvalidCnt++;
+          else if (stripped !== trimStr) numFmtCnt++;
+        }
       }
-      if (res.flag) {
-        rowFlags.push(res.flag);
-        if (!res.changed) rawIssueCells++;
-      }
-      cleanedRow.push(res.value);
     });
 
-    const sig = keyIndices
-      .map(i => String(cleanedRow[i] ?? "").toLowerCase().trim())
-      .join("|");
-    const isDuplicate = sig.replace(/\|/g, "") !== "" && seenSignatures.has(sig);
-    if (!isDuplicate) seenSignatures.add(sig);
+    let dupRecCnt = 0;
+    for (const count of dictUnq.values()) {
+      if (count > 1) dupRecCnt += count;
+    }
 
-    if (isDuplicate) {
-      dupesCount++;
-      rawIssueCells++;
-      const dupeFlags = ["Duplicate Record", ...rowFlags].join("; ");
-      exceptionRows.push({
-        sourceRow: rIdx + 2,
-        status: "Duplicate",
-        issues: dupeFlags,
-        values: cleanedRow
+    // Rule 1: Whitespace & Control Char Hygiene (All Columns)
+    ruleCounter++;
+    dataRules.push({
+      Target_Column: colName,
+      Data_Rule_Desc: "Must not contain leading/trailing/non-breaking spaces (CHAR 160) or control chars",
+      Rule_Expression: "TRIM_AND_CLEAN",
+      Is_AutoFix: true,
+      Owner_Consent: "Approved",
+      Rule_ID: formatRuleID(ruleCounter),
+      Execution_Order: 1,
+      Rule_Type: "Conformity",
+      Severity: "Low",
+      Rows_Failing: wsIssueCnt,
+      Fix_Expression: "TRIM_CLEAN",
+      Suggested_Fix: "AUTO-FIX: Apply TRIM and CLEAN",
+      Is_Active: true,
+      Agreement_Status: "Agreed by Both",
+      Is_Owner_Added: false
+    });
+
+    if (uCol.includes("ID")) {
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Must not be blank or empty",
+        Rule_Expression: "<>EMPTY",
+        Is_AutoFix: false,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 10,
+        Rule_Type: "Completeness",
+        Severity: "High",
+        Rows_Failing: blankCnt,
+        Fix_Expression: "",
+        Suggested_Fix: "MANUAL: Owner to verify/populate missing records",
+        Is_Active: true,
+        Agreement_Status: "Agreed - Move to Manual Correction",
+        Is_Owner_Added: false
       });
-      if (!removeDupes) {
-        cleanedRows.push({
-          sourceRow: rIdx + 2,
-          status: "Duplicate Kept",
-          issues: dupeFlags,
-          values: cleanedRow
-        });
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Values must be globally unique across dataset",
+        Rule_Expression: "UNIQUE",
+        Is_AutoFix: false,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 90,
+        Rule_Type: "Uniqueness",
+        Severity: "Critical",
+        Rows_Failing: dupRecCnt,
+        Fix_Expression: "",
+        Suggested_Fix: "MANUAL: Deduplicate redundant records",
+        Is_Active: true,
+        Agreement_Status: "Agreed - Move to Manual Correction",
+        Is_Owner_Added: false
+      });
+    } else if (uCol.includes("NAME") || uCol.includes("CITY")) {
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Standardize casing to Proper Case",
+        Rule_Expression: "PROPER",
+        Is_AutoFix: true,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 2,
+        Rule_Type: "Conformity",
+        Severity: "Low",
+        Rows_Failing: caseIssueCnt,
+        Fix_Expression: "PROPER",
+        Suggested_Fix: "AUTO-FIX: Apply Proper Case",
+        Is_Active: true,
+        Agreement_Status: "Agreed by Both",
+        Is_Owner_Added: false
+      });
+    } else if (uCol.includes("MOBILE") || uCol.includes("PHONE")) {
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Values should be unique per customer",
+        Rule_Expression: "UNIQUE",
+        Is_AutoFix: false,
+        Owner_Consent: "Rejected", // Waived by default in Module1 for shared household/business phones
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 90,
+        Rule_Type: "Uniqueness",
+        Severity: "Medium",
+        Rows_Failing: dupRecCnt,
+        Fix_Expression: "",
+        Suggested_Fix: "MANUAL: Verify shared phone numbers",
+        Is_Active: false,
+        Agreement_Status: "Rule Waived / Rejected",
+        Is_Owner_Added: false
+      });
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Remove spaces, hyphens, parentheses, and dots",
+        Rule_Expression: "CLEAN_PHONE_CHARS",
+        Is_AutoFix: true,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 3,
+        Rule_Type: "Conformity",
+        Severity: "Low",
+        Rows_Failing: phoneFmtCnt,
+        Fix_Expression: "REGEX_STRIP",
+        Suggested_Fix: "AUTO-FIX: Strip formatting punctuation",
+        Is_Active: true,
+        Agreement_Status: "Agreed by Both",
+        Is_Owner_Added: false
+      });
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Strip country code (+91 / 91 if >10 digits) or leading 0",
+        Rule_Expression: "STRIP_PREFIX",
+        Is_AutoFix: true,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 4,
+        Rule_Type: "Conformity",
+        Severity: "Medium",
+        Rows_Failing: phoneFmtCnt,
+        Fix_Expression: "STRIP_PREFIX",
+        Suggested_Fix: "AUTO-FIX: Normalize to 10-digit base",
+        Is_Active: true,
+        Agreement_Status: "Agreed by Both",
+        Is_Owner_Added: false
+      });
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Must contain exactly 10 digits after standardization",
+        Rule_Expression: "^\\d{10}$",
+        Is_AutoFix: false,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 40,
+        Rule_Type: "Accuracy",
+        Severity: "High",
+        Rows_Failing: phoneInvalidCnt,
+        Fix_Expression: "",
+        Suggested_Fix: "MANUAL: Request missing phone digits",
+        Is_Active: true,
+        Agreement_Status: "Agreed - Move to Manual Correction",
+        Is_Owner_Added: false
+      });
+    } else if (uCol.includes("EMAIL")) {
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Remove accidental internal/external spaces",
+        Rule_Expression: "STRIP_SPACES",
+        Is_AutoFix: true,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 5,
+        Rule_Type: "Conformity",
+        Severity: "Low",
+        Rows_Failing: emailSpaceCnt,
+        Fix_Expression: "REMOVE_SPACES",
+        Suggested_Fix: "AUTO-FIX: Strip spaces",
+        Is_Active: true,
+        Agreement_Status: "Agreed by Both",
+        Is_Owner_Added: false
+      });
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Must not be blank or empty",
+        Rule_Expression: "<>EMPTY",
+        Is_AutoFix: false,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 10,
+        Rule_Type: "Completeness",
+        Severity: "High",
+        Rows_Failing: blankCnt,
+        Fix_Expression: "",
+        Suggested_Fix: "MANUAL: Populate missing email",
+        Is_Active: true,
+        Agreement_Status: "Agreed - Move to Manual Correction",
+        Is_Owner_Added: false
+      });
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Email address must be unique per customer",
+        Rule_Expression: "UNIQUE",
+        Is_AutoFix: false,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 90,
+        Rule_Type: "Uniqueness",
+        Severity: "High",
+        Rows_Failing: dupRecCnt,
+        Fix_Expression: "",
+        Suggested_Fix: "MANUAL: Resolve duplicate email accounts",
+        Is_Active: true,
+        Agreement_Status: "Agreed - Move to Manual Correction",
+        Is_Owner_Added: false
+      });
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Must adhere to standard user@domain.tld syntax",
+        Rule_Expression: "^[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}$",
+        Is_AutoFix: false,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 50,
+        Rule_Type: "Format Validity",
+        Severity: "High",
+        Rows_Failing: emailInvalidCnt,
+        Fix_Expression: "",
+        Suggested_Fix: "MANUAL: Correct invalid email syntax",
+        Is_Active: true,
+        Agreement_Status: "Agreed - Move to Manual Correction",
+        Is_Owner_Added: false
+      });
+    } else if (uCol.includes("DATE")) {
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Must be a valid calendar date",
+        Rule_Expression: "ISDATE",
+        Is_AutoFix: false,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 60,
+        Rule_Type: "Accuracy",
+        Severity: "High",
+        Rows_Failing: dateInvalidCnt,
+        Fix_Expression: "",
+        Suggested_Fix: "MANUAL: Correct impossible calendar dates",
+        Is_Active: true,
+        Agreement_Status: "Agreed - Move to Manual Correction",
+        Is_Owner_Added: false
+      });
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Date must not be in the future",
+        Rule_Expression: "<=TODAY",
+        Is_AutoFix: false,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 61,
+        Rule_Type: "Business Logic",
+        Severity: "High",
+        Rows_Failing: dateFutureCnt,
+        Fix_Expression: "",
+        Suggested_Fix: "MANUAL: Verify future date entry",
+        Is_Active: true,
+        Agreement_Status: "Agreed - Move to Manual Correction",
+        Is_Owner_Added: false
+      });
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Standardize date format to ISO YYYY-MM-DD",
+        Rule_Expression: "FORMAT_DATE",
+        Is_AutoFix: true,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 8,
+        Rule_Type: "Conformity",
+        Severity: "Medium",
+        Rows_Failing: dateFmtCnt,
+        Fix_Expression: "FORMAT_DATE",
+        Suggested_Fix: "AUTO-FIX: Convert to YYYY-MM-DD",
+        Is_Active: true,
+        Agreement_Status: "Agreed by Both",
+        Is_Owner_Added: false
+      });
+    } else if (uCol.includes("AMOUNT") || uCol.includes("PRICE") || uCol.includes("TOTAL") || uCol.includes("SALARY") || uCol.includes("QTY")) {
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Strip currency symbols/commas and standardize to numeric value",
+        Rule_Expression: "CLEAN_CURRENCY",
+        Is_AutoFix: true,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 6,
+        Rule_Type: "Conformity",
+        Severity: "Medium",
+        Rows_Failing: numFmtCnt,
+        Fix_Expression: "CLEAN_CURRENCY",
+        Suggested_Fix: "AUTO-FIX: Convert to clean numeric",
+        Is_Active: true,
+        Agreement_Status: "Agreed by Both",
+        Is_Owner_Added: false
+      });
+      ruleCounter++;
+      dataRules.push({
+        Target_Column: colName,
+        Data_Rule_Desc: "Must be a valid numeric value",
+        Rule_Expression: "^-?\\d+(\\.\\d+)?$",
+        Is_AutoFix: false,
+        Owner_Consent: "Approved",
+        Rule_ID: formatRuleID(ruleCounter),
+        Execution_Order: 45,
+        Rule_Type: "Accuracy",
+        Severity: "High",
+        Rows_Failing: numInvalidCnt,
+        Fix_Expression: "",
+        Suggested_Fix: "MANUAL: Correct non-numeric amount",
+        Is_Active: true,
+        Agreement_Status: "Agreed - Move to Manual Correction",
+        Is_Owner_Added: false
+      });
+    }
+  });
+}
+
+// Categorical Mapping Builder (mirrors GenerateDataProfileReport in Module1)
+function buildCategoricalMappings() {
+  catMappings = {};
+  const aliasSuggestions = {
+    BOMBAY: "Mumbai",
+    BANGALORE: "Bengaluru",
+    POONA: "Pune",
+    MADRAS: "Chennai",
+    CALCUTTA: "Kolkata",
+    M: "Male",
+    F: "Female",
+    O: "Other"
+  };
+
+  rawHeaders.forEach((colName, cIdx) => {
+    const uFld = colName.toUpperCase();
+    if (uFld.includes("CITY") || uFld.includes("GENDER") || uFld.includes("STATUS") || uFld.includes("CATEGORY")) {
+      const counts = new Map();
+      rawRows.forEach(r => {
+        const v = String(r[cIdx] ?? "").trim();
+        if (v.length > 0) {
+          counts.set(v, (counts.get(v) || 0) + 1);
+        }
+      });
+      if (counts.size > 0 && counts.size <= 100) {
+        const entries = [];
+        for (const [uniqVal, cnt] of counts.entries()) {
+          const upper = uniqVal.toUpperCase();
+          const suggested = aliasSuggestions[upper] || toProperCase(uniqVal);
+          entries.push({
+            uniqueVal: uniqVal,
+            count: cnt,
+            suggested,
+            ownerSug: ""
+          });
+        }
+        catMappings[colName] = entries;
       }
+    }
+  });
+}
+
+// Stage 1B: EvaluateConsensus (mirrors Module1 EvaluateConsensus)
+function evaluateConsensus() {
+  dataRules.forEach((rule, idx) => {
+    if (!rule.Rule_ID) {
+      rule.Rule_ID = formatRuleID(idx + 1);
+    }
+    const consent = String(rule.Owner_Consent || "").toUpperCase().trim();
+    if (consent === "REJECTED" || consent === "NO") {
+      rule.Is_Active = false;
+      rule.Agreement_Status = "Rule Waived / Rejected";
+    } else if (consent === "APPROVED" || consent === "YES") {
+      rule.Is_Active = true;
+      if (rule.Is_Owner_Added) {
+        rule.Agreement_Status = "Agreed by Both (Owner Rule)";
+      } else if (!rule.Is_AutoFix) {
+        rule.Agreement_Status = "Agreed - Move to Manual Correction";
+      } else {
+        rule.Agreement_Status = "Agreed by Both";
+      }
+    } else if (consent === "NEEDS CLARIFICATION") {
+      rule.Is_Active = false;
+      rule.Agreement_Status = "Requires Owner Further Clarification";
     } else {
-      const statusLabel = rowFlags.length > 0 ? "Needs Review" : "Clean";
-      const issueText = rowFlags.length > 0 ? rowFlags.join("; ") : "OK";
-      cleanedRows.push({
-        sourceRow: rIdx + 2,
-        status: statusLabel,
-        issues: issueText,
-        values: cleanedRow
-      });
-      if (rowFlags.length > 0) {
-        exceptionRows.push({
-          sourceRow: rIdx + 2,
-          status: "Flagged",
-          issues: issueText,
-          values: cleanedRow
-        });
+      rule.Is_Active = false;
+      rule.Agreement_Status = "Awaiting Owner Review";
+    }
+  });
+}
+
+// Stage 2 & 4: Data Profile Generator (mirrors GenerateDataProfileReport)
+function buildProfileMatrix(datasetRows, sourceLabel) {
+  const totalRecords = datasetRows.length;
+  const todayUTC = getTodayUTC();
+  const profileRows = [];
+
+  rawHeaders.forEach((colName, cIdx) => {
+    let blankCnt = 0;
+    const dictUnq = new Map();
+
+    datasetRows.forEach(row => {
+      const vStr = String(row[cIdx] ?? "").trim();
+      if (vStr.length === 0) {
+        blankCnt++;
+      } else {
+        dictUnq.set(vStr, (dictUnq.get(vStr) || 0) + 1);
+      }
+    });
+
+    let onlyUnqCnt = 0;
+    let dupGrpCnt = 0;
+    let dupExcCnt = 0;
+    for (const cnt of dictUnq.values()) {
+      if (cnt === 1) onlyUnqCnt++;
+      else {
+        dupGrpCnt++;
+        dupExcCnt += (cnt - 1);
+      }
+    }
+
+    const failParts = [];
+    const actionParts = [];
+    const waivedParts = [];
+
+    dataRules.forEach(rule => {
+      if (rule.Target_Column.toUpperCase() === colName.toUpperCase()) {
+        if (!rule.Is_Active && rule.Agreement_Status.toUpperCase().includes("WAIVED")) {
+          waivedParts.push(rule.Rule_ID);
+        } else if (rule.Is_Active && !rule.Is_AutoFix) {
+          let fCnt = 0;
+          datasetRows.forEach(row => {
+            const chkV = String(row[cIdx] ?? "").trim();
+            if (evaluateManualCheck(chkV, rule.Rule_Expression, dictUnq, todayUTC)) {
+              fCnt++;
+            }
+          });
+          if (fCnt > 0) {
+            failParts.push(`${rule.Rule_ID}: ${fCnt}`);
+            const sugTxt = rule.Suggested_Fix.replace(/^MANUAL:\s*/i, "");
+            actionParts.push(`${rule.Rule_ID} (${sugTxt} - ${fCnt} rows)`);
+          }
+        }
+      }
+    });
+
+    let qStatus = "";
+    if (failParts.length === 0) {
+      qStatus = "Clean / Pass - All rules satisfied";
+      if (waivedParts.length > 0) qStatus += ` (Waived: ${waivedParts.join(", ")})`;
+    } else {
+      qStatus = `Action Needed: ${actionParts.join(", ")}.`;
+      if (waivedParts.length > 0) qStatus += ` Waived by Owner: ${waivedParts.join(", ")}.`;
+    }
+
+    profileRows.push({
+      FieldName: colName,
+      Total: totalRecords,
+      Blank: blankCnt,
+      PctComplete: totalRecords > 0 ? ((totalRecords - blankCnt) / totalRecords) * 100 : 0,
+      OnlyUnique: onlyUnqCnt,
+      DupGroups: dupGrpCnt,
+      DupExcess: dupExcCnt,
+      ValidationFailures: failParts.length > 0 ? failParts.join(", ") : "0",
+      QualityStatus: qStatus,
+      Remark: `Profile generated from: ${sourceLabel}`
+    });
+  });
+
+  // Entire_Row_Record Duplication Check
+  const dictRow = new Map();
+  datasetRows.forEach(row => {
+    const key = row.map(v => String(v ?? "").trim()).join("|");
+    dictRow.set(key, (dictRow.get(key) || 0) + 1);
+  });
+  let rowOnlyUnq = 0, rowDupGrp = 0, rowDupExc = 0;
+  for (const cnt of dictRow.values()) {
+    if (cnt === 1) rowOnlyUnq++;
+    else {
+      rowDupGrp++;
+      rowDupExc += (cnt - 1);
+    }
+  }
+  profileRows.push({
+    FieldName: "[Entire_Row_Record]",
+    Total: totalRecords,
+    Blank: 0,
+    PctComplete: 100,
+    OnlyUnique: rowOnlyUnq,
+    DupGroups: rowDupGrp,
+    DupExcess: rowDupExc,
+    ValidationFailures: "0",
+    QualityStatus: rowDupExc === 0 ? "Clean / Pass - Zero full-row duplicates" : `Action Needed: ${rowDupExc} duplicate rows detected`,
+    Remark: `Evaluated complete row identity across all ${rawHeaders.length} columns`
+  });
+
+  return profileRows;
+}
+
+function evaluateManualCheck(chkV, expr, dictUnq, todayUTC) {
+  if (expr === "<>EMPTY") {
+    return chkV.length === 0;
+  }
+  if (expr === "UNIQUE") {
+    return chkV.length > 0 && (dictUnq.get(chkV) || 0) > 1;
+  }
+  if (expr === "ISDATE") {
+    return chkV.length > 0 && parseFlexibleDate(chkV) === null;
+  }
+  if (expr === "<=TODAY") {
+    if (chkV.length === 0) return false;
+    const d = parseFlexibleDate(chkV);
+    return d !== null && d.getTime() > todayUTC.getTime();
+  }
+  if (expr.startsWith("^")) {
+    if (chkV.length === 0) return false;
+    try {
+      const rx = new RegExp(expr);
+      return !rx.test(chkV);
+    } catch (_) {
+      return false;
+    }
+  }
+  return false;
+}
+
+// Stage 3: ExecuteAgreedCleaning (mirrors Module1 ExecuteAgreedCleaning)
+function runFullPipeline() {
+  evaluateConsensus();
+  baselineProfile = buildProfileMatrix(rawRows, "Raw_Data");
+
+  const headerMap = new Map();
+  rawHeaders.forEach((h, idx) => headerMap.set(h.toUpperCase().trim(), idx));
+
+  // Sort rules in memory by Execution_Order ascending
+  const sortedRules = [...dataRules].sort((a, b) => (a.Execution_Order || 50) - (b.Execution_Order || 50));
+
+  // Phase 1: In-Memory Auto-Fix Transformations on workingCleanRows
+  sortedRules.forEach(rule => {
+    if (rule.Is_Active && rule.Is_AutoFix) {
+      const cIdx = headerMap.get(rule.Target_Column.toUpperCase().trim());
+      if (cIdx === undefined) return;
+      const expr = rule.Rule_Expression;
+
+      for (let r = 0; r < workingCleanRows.length; r++) {
+        let sVal = String(workingCleanRows[r][cIdx] ?? "");
+        if (expr === "TRIM_AND_CLEAN") {
+          sVal = sVal.replace(/\u00A0/g, " ").replace(/[\x00-\x1F\x7F]/g, "").replace(/\s+/g, " ").trim();
+          workingCleanRows[r][cIdx] = sVal;
+        } else if (expr === "PROPER") {
+          if (sVal.trim().length > 0) workingCleanRows[r][cIdx] = toProperCase(sVal.trim());
+        } else if (expr === "UPPER") {
+          if (sVal.trim().length > 0) workingCleanRows[r][cIdx] = sVal.trim().toUpperCase();
+        } else if (expr === "STRIP_SPACES") {
+          workingCleanRows[r][cIdx] = sVal.replace(/\s+/g, "");
+        } else if (expr === "CLEAN_PHONE_CHARS") {
+          workingCleanRows[r][cIdx] = sVal.replace(/[\s\-().]/g, "");
+        } else if (expr === "STRIP_PREFIX") {
+          if (sVal.startsWith("+91")) sVal = sVal.slice(3);
+          else if (sVal.startsWith("0")) sVal = sVal.slice(1);
+          else if (sVal.startsWith("91") && sVal.length > 10) sVal = sVal.slice(2);
+          workingCleanRows[r][cIdx] = sVal;
+        } else if (expr === "FORMAT_DATE") {
+          const dt = parseFlexibleDate(sVal);
+          if (dt) workingCleanRows[r][cIdx] = formatISODate(dt);
+        } else if (expr === "CLEAN_CURRENCY") {
+          const stripped = sVal.replace(/^(rs\.?|inr|₹|\$)\s*/i, "").replace(/\/-$/, "").replace(/,/g, "").trim();
+          if (stripped !== "" && !isNaN(Number(stripped))) {
+            workingCleanRows[r][cIdx] = String(Number(stripped));
+          }
+        }
       }
     }
   });
 
-  const beforeScore = totalCells > 0 ? Math.max(0, Math.round(((totalCells - rawIssueCells) / totalCells) * 100)) : 100;
-  const remainingFlaggedCells = exceptionRows.length;
-  const afterScore = rawWorkingRows.length > 0
-    ? Math.max(beforeScore, Math.min(100, Math.round(((rawWorkingRows.length - remainingFlaggedCells) / rawWorkingRows.length) * 100)))
-    : 100;
-
-  lastRunResult = {
-    cleanedRows,
-    exceptionRows,
-    cellsStandardized,
-    dupesCount,
-    beforeScore,
-    afterScore
-  };
-
-  // Update KPI Cards
-  document.getElementById("kpiRows").textContent = rawWorkingRows.length;
-  document.getElementById("kpiFixed").textContent = cellsStandardized;
-  document.getElementById("kpiDupes").textContent = dupesCount;
-  document.getElementById("kpiFlags").textContent = exceptionRows.length;
-  document.getElementById("kpiScore").textContent = `${beforeScore}% → ${afterScore}%`;
-
-  document.getElementById("cleanCountLbl").textContent = cleanedRows.length;
-  document.getElementById("excCountLbl").textContent = exceptionRows.length;
-
-  renderSchemaTable();
-  renderPreviewTable();
-}
-
-function renderSchemaTable() {
-  const tbody = document.getElementById("schemaBody");
-  tbody.innerHTML = "";
-
-  const ruleNotes = {
-    name: "Trim spaces + Proper Title Case",
-    phone: "Strip +91/0/hyphens + validate 10 digits",
-    email: "Lowercase + trim + validate format",
-    date: "Normalize to YYYY-MM-DD + flag invalid dates",
-    currency: "Strip ₹/Rs./commas + convert to true number",
-    city: "Trim spaces + standardize city casing",
-    tax_id: "Remove spaces + UPPERCASE",
-    text: "Trim extra spaces & hidden line breaks"
-  };
-
-  rawHeaders.forEach((header, idx) => {
-    const nonEmptyCount = rawWorkingRows.filter(r => String(r[idx] || "").trim() !== "").length;
-    const completeness = rawWorkingRows.length > 0 ? Math.round((nonEmptyCount / rawWorkingRows.length) * 100) : 0;
-    const sampleVal = (rawWorkingRows.find(r => String(r[idx] || "").trim() !== "") || [])[idx] || "(blank)";
-
-    const optionsHtml = ROLE_OPTIONS.map(opt =>
-      `<option value="${opt.value}" ${columnRoles[idx] === opt.value ? "selected" : ""}>${opt.label}</option>`
-    ).join("");
-
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td><strong>${idx + 1}</strong></td>
-      <td><strong>${escapeHtml(header)}</strong></td>
-      <td><select class="role-sel" onchange="updateRole(${idx}, this.value)">${optionsHtml}</select></td>
-      <td title="${escapeHtml(sampleVal)}">${escapeHtml(sampleVal)}</td>
-      <td><span class="tag ${completeness === 100 ? "tag-ok" : "tag-warn"}">${completeness}%</span></td>
-      <td>${ruleNotes[columnRoles[idx]] || ""}</td>
-    `;
-    tbody.appendChild(tr);
+  // Phase 1B: Categorical Standardization from Data_Profile Mappings
+  Object.entries(catMappings).forEach(([colName, entries]) => {
+    const cIdx = headerMap.get(colName.toUpperCase().trim());
+    if (cIdx === undefined) return;
+    const mapDict = new Map();
+    entries.forEach(item => {
+      const finalVal = (item.ownerSug && item.ownerSug.trim().length > 0) ? item.ownerSug.trim() : item.suggested;
+      if (item.uniqueVal && finalVal) {
+        mapDict.set(item.uniqueVal.toUpperCase().trim(), finalVal);
+      }
+    });
+    for (let r = 0; r < workingCleanRows.length; r++) {
+      const curUpper = String(workingCleanRows[r][cIdx] ?? "").toUpperCase().trim();
+      if (mapDict.has(curUpper)) {
+        workingCleanRows[r][cIdx] = mapDict.get(curUpper);
+      }
+    }
   });
-}
 
-function updateRole(colIdx, newRole) {
-  columnRoles[colIdx] = newRole;
-  reprocessWithCurrentRoles();
-}
+  // Phase 2: Identify & Quarantine Remaining Manual Intervention Records
+  const unqCleanMaps = new Map();
+  sortedRules.forEach(rule => {
+    if (rule.Is_Active && (rule.Rule_Type === "Uniqueness" || rule.Rule_Expression === "UNIQUE")) {
+      const cIdx = headerMap.get(rule.Target_Column.toUpperCase().trim());
+      if (cIdx !== undefined && !unqCleanMaps.has(cIdx)) {
+        const dMap = new Map();
+        workingCleanRows.forEach(row => {
+          const v = String(row[cIdx] ?? "").trim();
+          if (v.length > 0) dMap.set(v, (dMap.get(v) || 0) + 1);
+        });
+        unqCleanMaps.set(cIdx, dMap);
+      }
+    }
+  });
 
-function switchPreviewTab(tabName) {
-  currentPreviewTab = tabName;
-  document.getElementById("tabClean").classList.toggle("active", tabName === "clean");
-  document.getElementById("tabExceptions").classList.toggle("active", tabName === "exceptions");
-  renderPreviewTable();
-}
+  const todayUTC = getTodayUTC();
+  const manualMap = new Map(); // rowIndex (0-based) -> array of descriptions
 
-function renderPreviewTable() {
-  if (!lastRunResult) return;
-  const thead = document.getElementById("previewHead");
-  const tbody = document.getElementById("previewBody");
+  sortedRules.forEach(rule => {
+    if (rule.Is_Active && !rule.Is_AutoFix) {
+      const cIdx = headerMap.get(rule.Target_Column.toUpperCase().trim());
+      if (cIdx === undefined) return;
+      const rDesc = `[${rule.Target_Column}]: ${rule.Data_Rule_Desc}`;
 
-  const headerCells = ["Row #", "Audit Status", "Notes / Flags", ...rawHeaders]
-    .map(h => `<th>${escapeHtml(h)}</th>`)
-    .join("");
-  thead.innerHTML = `<tr>${headerCells}</tr>`;
+      for (let r = 0; r < workingCleanRows.length; r++) {
+        const chkVal = String(workingCleanRows[r][cIdx] ?? "").trim();
+        const dictUnq = unqCleanMaps.get(cIdx) || new Map();
+        if (evaluateManualCheck(chkVal, rule.Rule_Expression, dictUnq, todayUTC)) {
+          if (!manualMap.has(r)) manualMap.set(r, []);
+          manualMap.get(r).push(rDesc);
+        }
+      }
+    }
+  });
 
-  const dataset = currentPreviewTab === "clean" ? lastRunResult.cleanedRows : lastRunResult.exceptionRows;
-  const slice = dataset.slice(0, 30);
-
-  if (slice.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="${rawHeaders.length + 3}" style="text-align:center;padding:20px;color:#63736b">No records in this view.</td></tr>`;
-    return;
+  manualRecords = [];
+  for (const [rIdx, descArr] of manualMap.entries()) {
+    manualRecords.push({
+      rowIdx0: rIdx,
+      sourceRowIdx: rIdx + 2,
+      details: descArr.join("; "),
+      rowValues: [...workingCleanRows[rIdx]]
+    });
   }
 
-  tbody.innerHTML = slice.map(item => {
-    let badgeClass = "tag-ok";
-    if (item.status === "Duplicate" || item.status === "Duplicate Kept") badgeClass = "tag-err";
-    else if (item.status === "Needs Review" || item.status === "Flagged") badgeClass = "tag-warn";
+  postCleanProfile = buildProfileMatrix(workingCleanRows, "Cleaned_Data");
 
-    const valCells = item.values.map(v => `<td title="${escapeHtml(String(v))}">${escapeHtml(String(v))}</td>`).join("");
+  // Compute Cell-Level KPIs & Consistent Health Score Shift
+  const totalCells = rawRows.length * rawHeaders.length;
+  let cellsAutoFixed = 0;
+  for (let r = 0; r < rawRows.length; r++) {
+    for (let c = 0; c < rawHeaders.length; c++) {
+      if (String(rawRows[r][c] ?? "") !== String(workingCleanRows[r][c] ?? "")) {
+        cellsAutoFixed++;
+      }
+    }
+  }
+
+  // Remaining manual failing cells after auto-fix
+  let remainingFailingCells = 0;
+  manualRecords.forEach(rec => {
+    remainingFailingCells += rec.details.split(";").length;
+  });
+
+  // Total raw issue cells = cells fixed + remaining failing cells
+  const rawIssueCells = Math.min(totalCells, cellsAutoFixed + remainingFailingCells);
+  const beforeScore = totalCells > 0 ? Math.max(0, Math.round(((totalCells - rawIssueCells) / totalCells) * 100)) : 100;
+  const afterScore = totalCells > 0 ? Math.max(beforeScore, Math.min(100, Math.round(((totalCells - remainingFailingCells) / totalCells) * 100))) : 100;
+
+  const activeRulesCount = dataRules.filter(r => r.Is_Active).length;
+
+  document.getElementById("kpiRows").textContent = rawRows.length;
+  document.getElementById("kpiRules").textContent = `${activeRulesCount}/${dataRules.length}`;
+  document.getElementById("kpiFixed").textContent = cellsAutoFixed;
+  document.getElementById("kpiManual").textContent = manualRecords.length;
+  document.getElementById("kpiScore").textContent = `${beforeScore}% → ${afterScore}%`;
+
+  document.getElementById("cntRules").textContent = dataRules.length;
+  document.getElementById("cntClean").textContent = workingCleanRows.length;
+  document.getElementById("cntManual").textContent = manualRecords.length;
+
+  renderRulesTable();
+  renderProfileView();
+  renderCategoricalCards();
+  renderCleanTable();
+  renderManualTable();
+}
+
+function updateRuleConsent(ruleIdx, newConsent) {
+  dataRules[ruleIdx].Owner_Consent = newConsent;
+  runFullPipeline();
+}
+
+function addCustomRule() {
+  const col = document.getElementById("newRuleCol").value;
+  const exprType = document.getElementById("newRuleExpr").value;
+  const customRx = document.getElementById("newRuleRegex").value.trim();
+  const descInput = document.getElementById("newRuleDesc").value.trim();
+
+  let expr = exprType;
+  if (exprType === "REGEX") {
+    if (!customRx) {
+      alert("Please enter a regular expression pattern (e.g., ^[0-9]{6}$).");
+      return;
+    }
+    expr = customRx;
+  }
+
+  const isAuto = ["PROPER", "UPPER", "TRIM_AND_CLEAN"].includes(expr);
+  const nextId = formatRuleID(dataRules.length + 1);
+
+  dataRules.push({
+    Target_Column: col,
+    Data_Rule_Desc: descInput || `Custom validation: ${expr}`,
+    Rule_Expression: expr,
+    Is_AutoFix: isAuto,
+    Owner_Consent: "Approved",
+    Rule_ID: nextId,
+    Execution_Order: isAuto ? 7 : 50,
+    Rule_Type: "Custom Owner Rule",
+    Severity: "High",
+    Rows_Failing: 0,
+    Fix_Expression: isAuto ? expr : "",
+    Suggested_Fix: isAuto ? `AUTO-FIX: ${expr}` : "MANUAL: Owner-defined rule",
+    Is_Active: true,
+    Agreement_Status: "Agreed by Both (Owner Rule)",
+    Is_Owner_Added: true
+  });
+
+  document.getElementById("newRuleDesc").value = "";
+  document.getElementById("newRuleRegex").value = "";
+  runFullPipeline();
+}
+
+function renderRulesTable() {
+  const tbody = document.getElementById("rulesBody");
+  tbody.innerHTML = dataRules.map((r, idx) => {
+    let statusBadge = "tag-ok";
+    if (r.Agreement_Status.includes("Waived")) statusBadge = "tag-err";
+    else if (r.Agreement_Status.includes("Clarification") || r.Agreement_Status.includes("Awaiting")) statusBadge = "tag-warn";
+    else if (r.Agreement_Status.includes("Manual")) statusBadge = "tag-fix";
+
     return `
       <tr>
-        <td>${item.sourceRow}</td>
-        <td><span class="tag ${badgeClass}">${escapeHtml(item.status)}</span></td>
-        <td title="${escapeHtml(item.issues)}">${escapeHtml(item.issues)}</td>
-        ${valCells}
+        <td><strong>${escapeHtml(r.Target_Column)}</strong></td>
+        <td title="${escapeHtml(r.Data_Rule_Desc)}">${escapeHtml(r.Data_Rule_Desc)}</td>
+        <td><code>${escapeHtml(r.Rule_Expression)}</code></td>
+        <td><span class="tag ${r.Is_AutoFix ? "tag-ok" : "tag-fix"}">${r.Is_AutoFix ? "TRUE" : "FALSE"}</span></td>
+        <td>
+          <select class="consent-sel" onchange="updateRuleConsent(${idx}, this.value)">
+            <option value="Approved" ${r.Owner_Consent === "Approved" ? "selected" : ""}>Approved</option>
+            <option value="Rejected" ${r.Owner_Consent === "Rejected" ? "selected" : ""}>Rejected</option>
+            <option value="Needs Clarification" ${r.Owner_Consent === "Needs Clarification" ? "selected" : ""}>Needs Clarification</option>
+          </select>
+        </td>
+        <td><strong>${escapeHtml(r.Rule_ID)}</strong></td>
+        <td>${r.Execution_Order}</td>
+        <td>${escapeHtml(r.Rule_Type)}</td>
+        <td>${escapeHtml(r.Severity)}</td>
+        <td><strong>${r.Rows_Failing}</strong></td>
+        <td><span class="tag ${statusBadge}">${escapeHtml(r.Agreement_Status)}</span></td>
       </tr>
     `;
   }).join("");
 }
 
-function exportCleanedWorkbook() {
-  if (!lastRunResult || typeof XLSX === "undefined") return;
+function toggleProfileSource() {
+  showingPostCleanProfile = !showingPostCleanProfile;
+  document.getElementById("profToggleBtn").textContent = showingPostCleanProfile
+    ? "Viewing: Post-Clean (Cleaned_DataProfile) — Switch to Baseline"
+    : "Viewing: Baseline (Raw_Data) — Switch to Post-Clean";
+  renderProfileView();
+}
 
+function renderProfileView() {
+  const activeProf = showingPostCleanProfile ? postCleanProfile : baselineProfile;
+  const tbody = document.getElementById("profileBody");
+  tbody.innerHTML = activeProf.map(p => {
+    const isClean = p.QualityStatus.startsWith("Clean / Pass");
+    return `
+      <tr>
+        <td><strong>${escapeHtml(p.FieldName)}</strong></td>
+        <td>${p.Total}</td>
+        <td>${p.Blank}</td>
+        <td><span class="tag ${p.PctComplete === 100 ? "tag-ok" : "tag-warn"}">${p.PctComplete.toFixed(1)}%</span></td>
+        <td>${p.OnlyUnique}</td>
+        <td>${p.DupGroups}</td>
+        <td>${p.DupExcess}</td>
+        <td>${escapeHtml(String(p.ValidationFailures))}</td>
+        <td title="${escapeHtml(p.QualityStatus)}"><span class="tag ${isClean ? "tag-ok" : "tag-warn"}">${escapeHtml(p.QualityStatus)}</span></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function renderCategoricalCards() {
+  const section = document.getElementById("catMappingSection");
+  const grid = document.getElementById("catGrid");
+  const keys = Object.keys(catMappings);
+
+  if (keys.length === 0) {
+    section.style.display = "none";
+    return;
+  }
+  section.style.display = "block";
+
+  grid.innerHTML = keys.map(colName => {
+    const rowsHtml = catMappings[colName].map((item, i) => `
+      <tr>
+        <td>${escapeHtml(item.uniqueVal)}</td>
+        <td>${item.count}</td>
+        <td><strong>${escapeHtml(item.suggested)}</strong></td>
+        <td><input type="text" class="inline-edit" style="width:115px" placeholder="Override..." value="${escapeHtml(item.ownerSug)}" onchange="updateCatOverride('${escapeHtml(colName)}', ${i}, this.value)" /></td>
+      </tr>
+    `).join("");
+
+    return `
+      <div class="cat-card">
+        <h4>Field: ${escapeHtml(colName)}</h4>
+        <div class="tbl-wrap" style="max-height:240px">
+          <table class="data-tbl">
+            <thead>
+              <tr>
+                <th>Unique_Value</th>
+                <th>Count</th>
+                <th>Suggested</th>
+                <th>Owners_Suggestion</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function updateCatOverride(colName, idx, val) {
+  if (catMappings[colName] && catMappings[colName][idx]) {
+    catMappings[colName][idx].ownerSug = val;
+  }
+}
+
+function renderCleanTable() {
+  const thead = document.getElementById("cleanHead");
+  const tbody = document.getElementById("cleanBody");
+
+  thead.innerHTML = `<tr><th>Row #</th>${rawHeaders.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr>`;
+  const slice = workingCleanRows.slice(0, 40);
+
+  tbody.innerHTML = slice.map((r, idx) => `
+    <tr>
+      <td><strong>${idx + 2}</strong></td>
+      ${r.map(v => `<td title="${escapeHtml(String(v))}">${escapeHtml(String(v))}</td>`).join("")}
+    </tr>
+  `).join("");
+}
+
+function renderManualTable() {
+  const thead = document.getElementById("manualHead");
+  const tbody = document.getElementById("manualBody");
+
+  thead.innerHTML = `<tr><th>Source_Row_Index</th><th>Correction_Details</th>${rawHeaders.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr>`;
+
+  if (manualRecords.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="${rawHeaders.length + 2}" style="text-align:center;padding:22px;color:#166534;font-weight:800">🎉 GOLDEN DATASET ACHIEVED! Zero manual correction records remaining.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = manualRecords.map((rec, mIdx) => {
+    const inputs = rec.rowValues.map((val, cIdx) => `
+      <td><input type="text" class="inline-edit" data-midx="${mIdx}" data-cidx="${cIdx}" value="${escapeHtml(String(val))}" /></td>
+    `).join("");
+
+    return `
+      <tr>
+        <td><strong>${rec.sourceRowIdx}</strong></td>
+        <td title="${escapeHtml(rec.details)}"><span class="tag tag-err">${escapeHtml(rec.details)}</span></td>
+        ${inputs}
+      </tr>
+    `;
+  }).join("");
+}
+
+// Phase 0 Cumulative Re-Integration Loop
+function reintegrateManualEdits() {
+  const inputs = document.querySelectorAll("#manualBody input.inline-edit");
+  inputs.forEach(inp => {
+    const mIdx = Number(inp.dataset.midx);
+    const cIdx = Number(inp.dataset.cidx);
+    const rec = manualRecords[mIdx];
+    if (rec) {
+      workingCleanRows[rec.rowIdx0][cIdx] = inp.value;
+    }
+  });
+  runFullPipeline();
+}
+
+function switchStage(stageId) {
+  ["stage1", "stage2", "stage3", "stage4"].forEach(id => {
+    document.getElementById(id).classList.toggle("active", id === stageId);
+  });
+  document.getElementById("btnStage1").classList.toggle("active", stageId === "stage1");
+  document.getElementById("btnStage2").classList.toggle("active", stageId === "stage2");
+  document.getElementById("btnStage3").classList.toggle("active", stageId === "stage3");
+  document.getElementById("btnStage4").classList.toggle("active", stageId === "stage4");
+}
+
+function exportGovernedWorkbook() {
+  if (typeof XLSX === "undefined" || workingCleanRows.length === 0) return;
   const wb = XLSX.utils.book_new();
 
   // Sheet 1: Cleaned_Data
-  const cleanSheetAoA = [
-    [...rawHeaders, "_Audit_Status", "_Audit_Notes"],
-    ...lastRunResult.cleanedRows.map(r => [...r.values, r.status, r.issues])
-  ];
-  const wsClean = XLSX.utils.aoa_to_sheet(cleanSheetAoA);
-  wsClean["!cols"] = [...rawHeaders, "_Audit_Status", "_Audit_Notes"].map(h => ({ wch: Math.max(16, String(h).length + 4) }));
+  const wsClean = XLSX.utils.aoa_to_sheet([rawHeaders, ...workingCleanRows]);
+  wsClean["!cols"] = rawHeaders.map(h => ({ wch: Math.max(15, h.length + 4) }));
   XLSX.utils.book_append_sheet(wb, wsClean, "Cleaned_Data");
 
-  // Sheet 2: Field_Classification
-  const roleLabelMap = Object.fromEntries(ROLE_OPTIONS.map(o => [o.value, o.label]));
-  const schemaAoA = [
-    ["Column #", "Column Header", "Classified Field Role", "Non-Empty Rows", "Completeness %"],
-    ...rawHeaders.map((h, i) => {
-      const filled = rawWorkingRows.filter(r => String(r[i] || "").trim() !== "").length;
-      const pct = rawWorkingRows.length > 0 ? Math.round((filled / rawWorkingRows.length) * 100) : 0;
-      return [i + 1, h, roleLabelMap[columnRoles[i]] || columnRoles[i], filled, pct + "%"];
-    })
+  // Sheet 2: Data_Rules
+  const ruleHeaders = [
+    "Target_Column", "Data_Rule_Desc", "Rule_Expression", "Is_AutoFix", "Owner_Consent",
+    "Rule_ID", "Execution_Order", "Rule_Type", "Severity", "Rows_Failing",
+    "Fix_Expression", "Suggested_Fix", "Is_Active", "Agreement_Status"
   ];
-  const wsSchema = XLSX.utils.aoa_to_sheet(schemaAoA);
-  wsSchema["!cols"] = [{ wch: 10 }, { wch: 24 }, { wch: 28 }, { wch: 18 }, { wch: 16 }];
-  XLSX.utils.book_append_sheet(wb, wsSchema, "Field_Classification");
+  const ruleRows = dataRules.map(r => [
+    r.Target_Column, r.Data_Rule_Desc, r.Rule_Expression, r.Is_AutoFix ? "TRUE" : "FALSE", r.Owner_Consent,
+    r.Rule_ID, r.Execution_Order, r.Rule_Type, r.Severity, r.Rows_Failing,
+    r.Fix_Expression, r.Suggested_Fix, r.Is_Active ? "TRUE" : "FALSE", r.Agreement_Status
+  ]);
+  const wsRules = XLSX.utils.aoa_to_sheet([ruleHeaders, ...ruleRows]);
+  wsRules["!cols"] = [{ wch: 16 }, { wch: 44 }, { wch: 24 }, { wch: 11 }, { wch: 18 }, { wch: 10 }, { wch: 10 }, { wch: 16 }, { wch: 11 }, { wch: 12 }, { wch: 16 }, { wch: 32 }, { wch: 10 }, { wch: 30 }];
+  XLSX.utils.book_append_sheet(wb, wsRules, "Data_Rules");
 
-  // Sheet 3: Exceptions_Report
-  const excAoA = [
-    ["Original Row #", "Exception Type", "Issue Details", ...rawHeaders],
-    ...(lastRunResult.exceptionRows.length > 0
-      ? lastRunResult.exceptionRows.map(r => [r.sourceRow, r.status, r.issues, ...r.values])
-      : [["-", "None", "Zero duplicates or validation errors detected in the processed rows."]])
-  ];
-  const wsExc = XLSX.utils.aoa_to_sheet(excAoA);
-  wsExc["!cols"] = [{ wch: 15 }, { wch: 16 }, { wch: 32 }, ...rawHeaders.map(() => ({ wch: 18 }))];
-  XLSX.utils.book_append_sheet(wb, wsExc, "Exceptions_Report");
+  // Sheet 3: Data_Profile (Baseline)
+  const profHeaders = ["FieldName", "Total", "Blank", "% Complete", "Only Unique Values", "Duplicate Groups", "Duplicate Excess", "Validation Failures", "Quality Status", "Remark"];
+  const wsBaseProf = XLSX.utils.aoa_to_sheet([
+    profHeaders,
+    ...baselineProfile.map(p => [p.FieldName, p.Total, p.Blank, p.PctComplete.toFixed(2) + "%", p.OnlyUnique, p.DupGroups, p.DupExcess, p.ValidationFailures, p.QualityStatus, p.Remark])
+  ]);
+  wsBaseProf["!cols"] = [{ wch: 22 }, { wch: 8 }, { wch: 8 }, { wch: 12 }, { wch: 18 }, { wch: 16 }, { wch: 16 }, { wch: 22 }, { wch: 42 }, { wch: 34 }];
+  XLSX.utils.book_append_sheet(wb, wsBaseProf, "Data_Profile");
 
-  const outName = `${sourceFileName}_Cleaned_200Rows.xlsx`;
-  XLSX.writeFile(wb, outName);
-  trackEvent("download_cleaned_excel", { rows_processed: rawWorkingRows.length });
+  // Sheet 4: Manual_Correction_Records
+  const manHeaders = ["Correction_Details", "Source_Row_Index", ...rawHeaders];
+  const manRows = manualRecords.length > 0
+    ? manualRecords.map(m => [m.details, m.sourceRowIdx, ...m.rowValues])
+    : [["Zero manual correction records remaining", "-", ...rawHeaders.map(() => "")]];
+  const wsMan = XLSX.utils.aoa_to_sheet([manHeaders, ...manRows]);
+  wsMan["!cols"] = [{ wch: 42 }, { wch: 18 }, ...rawHeaders.map(() => ({ wch: 18 }))];
+  XLSX.utils.book_append_sheet(wb, wsMan, "Manual_Correction_Records");
+
+  // Sheet 5: Cleaned_DataProfile
+  const wsPostProf = XLSX.utils.aoa_to_sheet([
+    profHeaders,
+    ...postCleanProfile.map(p => [p.FieldName, p.Total, p.Blank, p.PctComplete.toFixed(2) + "%", p.OnlyUnique, p.DupGroups, p.DupExcess, p.ValidationFailures, p.QualityStatus, p.Remark])
+  ]);
+  wsPostProf["!cols"] = wsBaseProf["!cols"];
+  XLSX.utils.book_append_sheet(wb, wsPostProf, "Cleaned_DataProfile");
+
+  XLSX.writeFile(wb, `${sourceFileName}_Governed_Cleaned.xlsx`);
+  trackEvent("download_cleaned_excel", { rows_processed: rawRows.length });
 }
 
 function resetCleaner() {
   rawHeaders = [];
-  rawWorkingRows = [];
+  rawRows = [];
+  workingCleanRows = [];
   totalSourceRows = 0;
-  columnRoles = [];
-  lastRunResult = null;
+  dataRules = [];
+  catMappings = {};
+  manualRecords = [];
   fileInput.value = "";
   document.getElementById("workspace").style.display = "none";
   document.getElementById("limitAlert").style.display = "none";
